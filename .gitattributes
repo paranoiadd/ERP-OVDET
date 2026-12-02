@@ -1,0 +1,2 @@
+# Preserve the teacher archive bytes checked by the pseudo-box builder.
+data/pseudo_sources/** -text
