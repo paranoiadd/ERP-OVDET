@@ -11,7 +11,7 @@ import sys
 import time
 import zipfile
 
-from gate import UUIDS, validate_job, EXPERIMENT
+from gate import UUIDS, validate_job, EXPERIMENT, evidence_limit
 
 ROOT=Path(__file__).resolve().parents[2]
 REMOTE='/data0/longdonghai/project/ERP-OVDET'
@@ -53,7 +53,7 @@ class Connection:
             except (OSError,subprocess.TimeoutExpired):
                 pass
 
-    def receive(self):
+    def receive(self,limit=None):
         line=self.p.stdout.readline()
         if not line:
             err=self.p.stderr.read().decode('utf-8','replace')
@@ -63,7 +63,7 @@ class Connection:
         if isinstance(data,dict) and 'error' in data:
             raise RuntimeError(data['error'])
         if isinstance(data,dict) and 'digest' in data:
-            if not 0<data['size']<146*(1<<20):
+            if not 0<data['size']<=(evidence_limit({}) if limit is None else limit):
                 raise RuntimeError('unexpected evidence size')
             blob=self.p.stdout.read(data['size'])
             if digest(blob)!=data['digest']:
@@ -72,7 +72,7 @@ class Connection:
             return blob
         return data
 
-    def request(self,op,**kwargs):
+    def request(self,op,*,archive_job=None,**kwargs):
         if self.p is None or self.p.poll() is not None:
             self.close()
             checks=' && '.join('echo "'+digest((FOLDER/name).read_bytes())+'  tools/erp_tiny/'+name+
@@ -86,13 +86,13 @@ class Connection:
                 raise ConnectionError('controller unavailable')
         self.p.stdin.write(json.dumps(dict(op=op,**kwargs),ensure_ascii=True).encode('ascii')+b'\n')
         self.p.stdin.flush()
-        return self.receive()
+        return self.receive(evidence_limit(archive_job or {}) if op=='archive' else None)
 
 
-def archive(link,base,key):
+def archive(link,base,key,planned=None):
     dest=base/key
     dest.mkdir(exist_ok=True)
-    blob=link.request('archive',id=key)
+    blob=link.request('archive',id=key,archive_job=planned)
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         if z.testzip() is not None or sum(s.file_size for s in z.infolist())>480*(1<<20):
             raise ValueError('invalid job proof')
@@ -102,13 +102,28 @@ def archive(link,base,key):
             raise ValueError('unexpected proof identity')
         if rc['state']=='done' and ('done.json' not in z.namelist() or rc['rc']!=0):
             raise ValueError('incomplete run')
+        if planned is not None and job!=planned:
+            raise ValueError('record does not match local plan')
+        if len(set(z.namelist()))!=len(z.namelist()):
+            raise ValueError('duplicate archive member')
+        stage_sha=None
+        if rc['state']=='done' and job.get('save')=='view_stages':
+            stage_sha=json.loads(z.read('done.json')).get('view_stages_sha256')
+            if not stage_sha or 'view_stages.npz' not in z.namelist():
+                raise ValueError('missing view stage cache')
         for n in z.namelist():
+            if z.getinfo(n).file_size>evidence_limit(planned or {},n):
+                raise ValueError('oversize archive member')
             out=(dest/n).resolve()
             if ('\\' in n or ':' in n or not out.is_relative_to(dest.resolve()) or
                     out.suffix not in ('.json','.py','.log','.txt','.csv','.npz','.gz')):
                 raise ValueError('unexpected archive member')
             out.parent.mkdir(parents=True,exist_ok=True)
-            atomic(out,z.read(n))
+            raw=z.read(n)
+            if n=='view_stages.npz' and stage_sha and digest(raw)!=stage_sha:
+                raise ValueError('view stage cache digest mismatch')
+            atomic(out,raw)
+            del raw
     atomic(base/(key+'.zip'),blob)
     atomic(dest/'collected.json',dict(sha256=digest(blob),size=len(blob),stamp=stamp()))
 
@@ -195,7 +210,7 @@ def driver(base,link):
                 # during the next job and never owns a GPU.
                 for key,row in jobs.items():
                     if row['state'] in ('done','failed') and not (base/key/'collected.json').is_file():
-                        archive(link,base,key)
+                        archive(link,base,key,next((j for j in tasks if j['id']==key),None))
                         event('RECORDED '+key+' state='+row['state'])
                 if not running and not failed and not pending and plan['final']:
                     event('FINISHED all records received')

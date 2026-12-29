@@ -126,7 +126,7 @@ python -B tools/erp_tiny/view_coverage.py $d
 
 ## 在相同放大视图排查漏检
 
-[诊断配方](view_probe.json)只为定位新类小框在哪个阶段消失。它和 469 项已完成的队列分开，以下只生成计划。当前已核对配置、合成样例和异常清理，尚未在 122 运行完整模型。不要向原始实验目录写入新计划。
+[诊断配方](view_probe.json)只为定位新类小框在哪个阶段消失。它和 469 项已完成的队列分开，以下只生成计划。已在 122 用同一份 3407 权重完成普通预算视图与诊断两次推理，1,228 张图的最终预测和分视图缓存分别逐字节相同。不要向原始实验目录写入新计划。
 
 ~~~powershell
 $d = 'work_dirs/erp_tiny_20261221_1020'
@@ -144,3 +144,18 @@ python -B -X utf8 tools/erp_tiny/view_stage_report.py $probe
 [观测代码](../../../../tools/erp_tiny/proposals.py)在原图和放大带上保存 RPN 前 100、300、1,000 的共同来源，回归后未筛选的框，以及保持分数阈值 0.01 和 NMS IoU 0.5 的前 1,000 和前 100 项。后两组前缀必须相同。回归后未筛选的类别取 71 个前景分数的最大项，多类 NMS 可能保留其他类别。不能把它当成允许任意标签的召回上限。
 
 [统计程序](../../../../tools/erp_tiny/view_stage_report.py)核对权重摘要和检测文件，要求开关前后最终预测逐字节一致，实际 1,228 幅图共 3,402 个视图。输出 `probe_rb_context_stages/view_stage_counts.csv` 按原生、放大和并集列出 GT 的覆盖数。`any25`、`any50` 忽略类别，`correct50` 要求同类，RPN 无类别。各阶段按每个真值框能达到的最大 IoU 计算覆盖，一个预测可能覆盖多个真值，这些数值不能当作 COCO AP 或一对一命中数。
+
+
+### 三种子扩展
+
+[两种学生的对照计划](view_probe_series.json)共 26 项。前六项和单种子配方完全一致。共用教师伪框和 90k 权重，每种学生各做三次 4k 续训、原生重载、普通预算推理和诊断推理。已有权重时，须先核对每次训练的输入、权重摘要和对应的普通推理记录，复用部分单独保存来源，避免重复训练。每个诊断只和相同权重、配置、种子、视图的非诊断预测比较。
+
+例如可在前述准备命令中把配方替换为 `view_probe_series.json`，指定新的输出目录。只想展开贴合伪框学生的一个种子时，同时加上 `--only yb_tight_band_joint_3408 probe_rb_tight_stages_3408`。统计时指定对应名称。
+
+~~~powershell
+python -B -X utf8 tools/erp_tiny/view_stage_report.py $probe --job probe_rb_tight_stages_3408 --reference yb_tight_band_joint_3408
+~~~
+
+除各阶段覆盖统计外，`view_stage_paths.csv` 从最终输出往前回查，每个真值框只计一次。先排除一对一命中和同类重叠却未匹配的情况，再依次查融合前各视图的前 100、101–300、301–1,000、阈值和 NMS 前最高分类别、仅几何位置合格的回归框、RPN 等级。`view_stage_transitions.csv` 保留相邻阶段和原图与放大图两边都有、仅单边有及两边均无的数量。阶段差异不能单独证明某项改动会带来多少 AP。
+
+3407 的诊断缓存实际为 141,550,089 字节。为允许完整回收，只有明确启用 `save=view_stages` 的指定预算视图推理才允许顶层 `view_stages.npz` 最高 245 MiB。其他文件仍限 95 MiB。客户端按本地计划确定上限并复核缓存摘要，归档仍不包含权重。

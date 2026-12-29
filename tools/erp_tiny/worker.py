@@ -15,7 +15,7 @@ import time
 import xml.etree.ElementTree as ET
 import zipfile
 
-from gate import EXPERIMENT, UUIDS, Ownership, validate_job
+from gate import EXPERIMENT, UUIDS, Ownership, validate_job, evidence_limit
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -93,15 +93,19 @@ def report(folder):
 
 
 def evidence(folder):
+    job=load(folder/'settings.json')
     buf=io.BytesIO()
     with zipfile.ZipFile(buf,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
         for p in sorted(folder.rglob('*')):
             if not p.is_file() or p.is_symlink() or p.suffix not in ('.log','.json','.py','.txt','.csv','.gz','.npz'):
                 continue
-            if p.stat().st_size>95*1024**2:
+            name=p.relative_to(folder).as_posix()
+            if p.stat().st_size>evidence_limit(job,name):
                 raise ValueError('oversize record '+p.name)
-            z.write(p,p.relative_to(folder).as_posix())
-    if len(buf.getbuffer())>145*1024**2:
+            # The diagnostic cache is already compressed.
+            kind=zipfile.ZIP_STORED if name=='view_stages.npz' else zipfile.ZIP_DEFLATED
+            z.write(p,name,compress_type=kind)
+    if len(buf.getbuffer())>evidence_limit(job):
         raise ValueError('record budget')
     return buf.getvalue()
 
@@ -285,7 +289,9 @@ def reply(data):
     if isinstance(data,bytes):
         content=data
         data={'size':len(content),'digest':sha256(content).hexdigest()}
-    sys.stdout.buffer.write(json.dumps(data,allow_nan=False,separators=(',',':')).encode()+b'\n'+content)
+    sys.stdout.buffer.write(json.dumps(data,allow_nan=False,separators=(',',':')).encode()+b'\n')
+    if content:
+        sys.stdout.buffer.write(content)
     sys.stdout.buffer.flush()
 
 

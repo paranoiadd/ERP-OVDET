@@ -94,3 +94,14 @@ def validate_job(j):
     if j['action']=='train' and j['steps']<100:
         raise ValueError('empty training')
     return j
+
+
+def evidence_limit(job, member=None):
+    """The optional 3,402-view cache holds at most 3,100 x 6 float32 values per view."""
+    probe = (job.get('action') == 'infer' and job.get('profile') == 'combo_nested_budget_band_joint'
+             and job.get('save') == 'view_stages')
+    # Arrays use at most 242 MiB including the index. Allow space for headers
+    # and compression overhead only for this named record and the enclosing ZIP.
+    if member is None:
+        return (145 + (245 if probe else 0)) << 20
+    return (245 if probe and member == 'view_stages.npz' else 95) << 20

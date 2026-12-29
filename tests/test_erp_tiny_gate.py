@@ -1,7 +1,7 @@
 """Regression tests for the live-card gates. No GPU or server needed."""
 import unittest
 
-from tools.erp_tiny.gate import Ownership, UUIDS, validate_job
+from tools.erp_tiny.gate import Ownership, UUIDS, validate_job, evidence_limit
 
 
 def devices(free=(), own=()):
@@ -78,6 +78,18 @@ class Cooldown(unittest.TestCase):
     def test_no_own_credit_for_unknown_token(self):
         self.gate.observe(devices(own=[3]),0)
         self.assertEqual(self.gate.observe(devices([3]),1,None,(3,'previous')),[])
+
+    def test_large_archive_only_for_nested_probe(self):
+        job = dict(action='infer',profile='combo_nested_budget_band_joint',save='view_stages')
+        name = 'view_stages.npz'
+        self.assertGreater(evidence_limit(job,name),3402*3100*6*4 + 1024**2)
+        self.assertEqual(evidence_limit(job),390 << 20)
+        for other in ('nested/'+name,'windows.npz','console.log'):
+            self.assertEqual(evidence_limit(job,other),95 << 20)
+        for change in (dict(action='train'),dict(profile='native'),dict(save=None)):
+            other = {**job,**change}
+            self.assertEqual(evidence_limit(other,name),95 << 20)
+            self.assertEqual(evidence_limit(other),145 << 20)
 
     def test_refuse_bad_names_and_actions(self):
         for data in [dict(id='../bad'),dict(id='ok',action='exec')]:
