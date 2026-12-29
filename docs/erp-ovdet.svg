@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="title desc">
+  <title id="title">ERP-OVDET · Panoramic Open-Vocabulary Object Detection</title>
+  <desc id="desc">全景街道示意图。检测框标出汽车和路边的交通标志，圆形局部视图放大了远处的标志。</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0c243e"/><stop offset=".49" stop-color="#23627c"/><stop offset=".75" stop-color="#ebb488"/><stop offset="1" stop-color="#f8d19a"/>
+    </linearGradient>
+    <linearGradient id="veil">
+      <stop stop-color="#081c32"/><stop offset=".33" stop-color="#0a2139" stop-opacity=".99"/><stop offset=".52" stop-color="#0a2139" stop-opacity=".65"/><stop offset=".72" stop-color="#0a2139" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".2" y2="1">
+      <stop stop-color="#b7f4e9"/><stop offset="1" stop-color="#44869a"/>
+    </linearGradient>
+    <pattern id="lights" width="19" height="24" patternUnits="userSpaceOnUse">
+      <path fill="#6091a5" d="M3 3h10v3H3zM3 15h10v3H3z"/>
+      <path fill="#fbc592" d="M4 3h5v3H4z"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1280" height="340" rx="20"/></clipPath>
+    <clipPath id="lens"><circle cx="1110" cy="99" r="70"/></clipPath>
+    <g id="sign">
+      <path d="M0 7v28" stroke="#c7e5e4" stroke-width="2"/>
+      <rect x="-8" y="-8" width="16" height="16" rx="2" transform="rotate(45)" fill="#ffce72" stroke="#fff0c3" stroke-width=".8"/>
+      <path d="M-3 5V0Q-3-3 0-3H4" fill="none" stroke="#172e44" stroke-width="2.2"/>
+      <path d="M1-7l5 4-5 4z" fill="#172e44"/>
+    </g>
+    <g id="tree">
+      <path d="M0 0v-40" stroke="#0c263b" stroke-width="5"/>
+      <path d="M-24-32Q-34-54-16-59Q-12-83 9-71Q21-70 20-53Q39-41 19-28Q-5-19-24-32" fill="#10384a"/>
+      <path d="M-24-32Q-28-45-12-49Q2-60 10-46Q23-46 19-28Q-5-19-24-32" fill="#0b293e"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="340" fill="url(#sky)"/>
+    <circle cx="848" cy="171" r="52" fill="#ffdda2"/>
+    <path fill="#345971" d="M470 170l120-58 71 45 65-24 99 53 94-38 40 15 66-24 134 36 121-60v130H470z"/>
+    <path fill="#22455e" d="M570 230V78h63v48h51v-24h40v57h52v-19h31v54h35v-25h43v25h19v-55h28v29h27V94h55v55h37v-46h48v54h103V83h78v167z"/>
+    <path fill="#102f47" d="M575 240V110h81v-33h40v15h23v123h12v-61h54v87h188v-64h62v-21h44v73h60v-93h59V66h56v47h35v151z"/>
+    <path fill="url(#lights)" opacity=".76" d="M658 102h53v113h-53zM737 158h41v55h-41zM981 182h46v39h-46zM1147 141h39v66h-39zM1208 75h36v121h-36z"/>
+    <path d="M460 260Q880 180 1290 224V340H460z" fill="#163f50"/>
+    <path d="M410 280Q860 184 1290 237V340H410z" fill="#112c43"/>
+    <path d="M548 284Q906 198 1314 268" stroke="#466a7a" fill="none" stroke-width="3"/>
+    <path d="M491 331Q900 204 1310 313" stroke="#edbf81" fill="none" stroke-width="5" stroke-dasharray="56 31"/>
+    <path d="M530 365Q894 222 1290 366" stroke="#99bbc2" fill="none" stroke-width="3"/>
+    <use xlink:href="#tree" transform="translate(753 227) scale(.8)"/>
+    <use xlink:href="#tree" transform="translate(783 219) scale(.57)"/>
+    <use xlink:href="#tree" transform="translate(1040 221) scale(.69)"/>
+    <use xlink:href="#tree" transform="translate(1167 225) scale(.97)"/>
+    <use xlink:href="#tree" transform="translate(1260 234) scale(1.3)"/>
+    <g stroke="#b8fff1" fill="none" opacity=".19" stroke-width="1.4">
+      <path d="M405-40Q880 170 1340-25M400 104Q870 213 1340 92M400 303Q889 167 1340 304M520 395Q881 180 1290 380"/>
+      <path d="M536-20Q724 171 539 362M708-10Q808 177 714 355M881-10V355M1054-10Q954 177 1048 355M1226-20Q1038 171 1223 362"/>
+    </g>
+    <g transform="translate(700 207)">
+      <ellipse cx="55" cy="46" rx="61" ry="6" fill="#061a30"/>
+      <path d="M1 37L4 23 18 18 34 2H76L92 19 107 23Q113 26 112 40H1Z" fill="#e2eff0"/>
+      <path d="M26 18L38 6H53V18ZM58 6H74L86 18H58Z" fill="url(#glass)"/>
+      <path d="M0 32H112V39H0Z" fill="#658fa3"/>
+      <path stroke="#ff9868" stroke-width="5" d="M3 27h10"/>
+      <path stroke="#ffe4a6" stroke-width="5" d="M99 27h12"/>
+      <g fill="#14283e" stroke="#081d31" stroke-width="3"><circle cx="24" cy="39" r="9"/><circle cx="87" cy="39" r="9"/></g>
+      <path stroke="#b6d5de" stroke-width="7" stroke-linecap="round" d="M24 39h.1M87 39h.1"/>
+    </g>
+    <use xlink:href="#sign" x="944" y="181"/>
+    <rect width="1280" height="340" fill="url(#veil)"/>
+    <g fill="none" stroke="#6bf3d4" stroke-width="2.5">
+      <rect x="691" y="199" width="130" height="65" rx="3"/>
+      <rect x="925" y="162" width="38" height="38" rx="2"/>
+      <path d="M964 162L1041 89M964 200L1085 166" stroke-dasharray="6 6" stroke-width="1.6"/>
+    </g>
+    <g clip-path="url(#lens)">
+      <circle cx="1110" cy="99" r="71" fill="url(#sky)"/>
+      <path fill="#183e57" d="M1030 108h47v31h56v-19h64v63h-167z"/>
+      <use xlink:href="#sign" transform="translate(1110 90) scale(4.2)"/>
+    </g>
+    <circle cx="1110" cy="99" r="71" fill="none" stroke="#78f6d6" stroke-width="3"/>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <g fill="#71efd2" transform="translate(67 74)">
+        <ellipse cx="22" cy="0" rx="23" ry="9" fill="none" stroke="#71efd2" stroke-width="2"/>
+        <path d="M22-5L32 0 22 5Z" transform="translate(-2 9)"/>
+        <text x="64" y="7" font-size="18" font-weight="bold" letter-spacing="3">360° VISION</text>
+      </g>
+      <text x="60" y="184" fill="#f2fbff" font-size="92" font-weight="bold" letter-spacing="-4">ERP<tspan fill="#71efd2">-</tspan>OVDET</text>
+      <text x="66" y="236" fill="#c6e0ec" font-size="25">Panoramic Open-Vocabulary Object Detection</text>
+    </g>
+    <path d="M67 284h102" stroke="#72f1d2" stroke-width="4"/>
+    <path d="M181 284h76" stroke="#3d6378" stroke-width="4"/>
+  </g>
+</svg>
