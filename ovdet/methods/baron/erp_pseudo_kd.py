@@ -1,3 +1,4 @@
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -5,6 +6,7 @@ from pathlib import Path
 import torch
 from mmdet.structures.bbox import bbox_flip, scale_boxes
 from mmengine.logging import MMLogger
+from mmengine.structures import InstanceData
 
 from ovdet.methods.builder import OVD
 from .baron_kd import BaronKD
@@ -26,16 +28,28 @@ def _image_index(images):
 class ErpPseudoBoxBank:
     """Scored COCO xywh boxes in the released training panoramas' pixel frame."""
 
-    def __init__(self, proposal_file, train_ann_file, score_thr):
+    def __init__(self, proposal_file, train_ann_file, score_thr, *, labeled=False):
         if not 0 <= score_thr <= 1:
             raise ValueError('pseudo_score_thr must be between 0 and 1')
         if not proposal_file or not train_ann_file:
             raise ValueError('Pseudo boxes need pseudo_box_file and the training '
                              'annotation path (pseudo_train_ann_file or boxes_cache.json_path)')
-        with Path(train_ann_file).open(encoding='utf-8') as stream:
-            self.images = _image_index(json.load(stream)['images'])
+        manifest = Path(train_ann_file).read_bytes()
+        training = json.loads(manifest)
+        self.images = _image_index(training['images'])
         with Path(proposal_file).open(encoding='utf-8') as stream:
             proposals = json.load(stream)
+        label_by_id = {}
+        if labeled:
+            info = proposals.get('info', {})
+            if (info.get('teacher') != 'YOLO-World' or
+                    info.get('train_sha256') != hashlib.sha256(manifest).hexdigest() or
+                    proposals.get('categories') != training['categories']):
+                raise ValueError('Teacher provenance, training manifest or vocabulary mismatch')
+            label_by_id = {cat['id']: index for index, cat in enumerate(training['categories'])}
+            self.classes = tuple(cat['name'] for cat in training['categories'])
+            if list(label_by_id) != list(range(1, len(self.classes) + 1)):
+                raise ValueError('ERP teacher categories must use consecutive one-based IDs')
         if _image_index(proposals['images']) != self.images:
             raise ValueError('Pseudo image IDs, file names and dimensions must match the '
                              'entire training manifest. List zero-proposal images too.')
@@ -54,10 +68,24 @@ class ErpPseudoBoxBank:
                     and x >= -1e-3 and y >= -1e-3
                     and x + w <= width + 1e-3 and y + h <= height + 1e-3):
                 raise ValueError(f'Invalid scored COCO xywh box for {name}: {ann}')
+            label = -1
+            if labeled:
+                if ann.get('category_id') not in label_by_id:
+                    raise ValueError(f'Unknown teacher category for {name}')
+                label = label_by_id[ann['category_id']]
             if score >= score_thr:
-                per_image[image_id].append((x1, y1, x2, y2))
-        self.boxes = {image_id: torch.tensor(boxes, dtype=torch.float32).reshape(-1, 4)
-                      for image_id, boxes in per_image.items()}
+                views = ann.get('views', [])
+                if not isinstance(views, list) or any(not isinstance(v, str) for v in views):
+                    raise ValueError(f'Invalid view list for {name}')
+                support = len(set(views))
+                erp_crop = 'erp' in views and ('left' in views or 'right' in views)
+                per_image[image_id].append((x1, y1, x2, y2, score, support, label, erp_crop))
+        self.boxes = {}
+        self.attributes = {}
+        for image_id, rows in per_image.items():
+            values = torch.tensor(rows, dtype=torch.float32).reshape(-1, 8)
+            self.boxes[image_id] = values[:, :4].contiguous()
+            self.attributes[image_id] = values[:, 4:].contiguous()
         total = sum(map(len, per_image.values()))
         covered = sum(bool(boxes) for boxes in per_image.values())
         MMLogger.get_current_instance().info(
@@ -76,6 +104,13 @@ class ErpPseudoBoxBank:
         if meta['flip']:
             boxes = bbox_flip(boxes, meta['img_shape'], meta['flip_direction'])
         return boxes
+
+    def regions_for_sample(self, meta, reference):
+        boxes = self.for_sample(meta, reference)
+        attributes = self.attributes[meta['img_id']].to(device=reference.device)
+        return InstanceData(bboxes=boxes, scores=attributes[:, 0],
+                            support=attributes[:, 1], labels=attributes[:, 2].long(),
+                            erp_crop=attributes[:, 3].bool())
 
 
 @OVD.register_module()

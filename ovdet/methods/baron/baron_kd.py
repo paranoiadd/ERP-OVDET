@@ -1,3 +1,5 @@
+from itertools import accumulate
+
 import torch
 import torch.nn.functional as F
 from mmcv.ops import roi_align
@@ -6,6 +8,7 @@ from mmengine.runner.amp import autocast
 from mmdet.structures.bbox import bbox_xyxy_to_cxcywh, bbox2roi
 from mmdet.registry import MODELS
 from ovdet.methods.builder import OVD
+from ovdet.models.vlms.clip.image_encoder import CLIPViT
 from ovdet.utils import multi_apply
 from .baron_base import BaronBase
 from .utils import repeat_crops_and_get_att_mask
@@ -51,12 +54,23 @@ def box_ids2seq_id(box_ids):
     return int(box_ids_str)
 
 
+def split_kept_words(pseudo_words, word_masks, boxes_per_sequence):
+    # Read the small dropout mask once. Python needs the counts to split ragged sequences.
+    masks = word_masks.cpu()
+    rows = masks.flatten().nonzero(as_tuple=True)[0].to(pseudo_words.device)
+    kept = pseudo_words.flatten(0, 1).index_select(0, rows)
+    words_per_box = masks.sum(-1).tolist()
+    boundaries = [0, *accumulate(boxes_per_sequence)]
+    counts = [words_per_box[start:end] for start, end in zip(boundaries, boundaries[1:])]
+    return kept.split([sum(sequence) for sequence in counts]), counts
+
+
 @OVD.register_module()
 class BaronKD(BaronBase):
     def __init__(self, bag_weight, single_weight, use_attn_mask, bag_temp, single_temp,
                  use_gt,
                  clip_data_preprocessor,
-                 boxes_cache=None, teacher_reprojection=False,
+                 boxes_cache=None, teacher_reprojection=False, reuse_clip_crops=False,
                  **kwargs):
         super(BaronKD, self).__init__(**kwargs)
         self.neighborhood_sampling = NeighborhoodSampling(**self.sampling_cfg)
@@ -67,6 +81,7 @@ class BaronKD(BaronBase):
         self.single_weight = single_weight
         self.use_gt = use_gt
         self.teacher_reprojection = teacher_reprojection
+        self.reuse_clip_crops = reuse_clip_crops
         self.clip_data_preprocessor = MODELS.build(clip_data_preprocessor)
         if boxes_cache is not None:
             boxes_cache.update(num_proposals=self.sampling_cfg['topk'],
@@ -160,6 +175,16 @@ class BaronKD(BaronBase):
     @torch.no_grad()
     def _encode_clip_crops(self, input_to_clip, seqs_split_by_group,
                            normed_boxes_split_by_perms, image_encoder):
+        if self.reuse_clip_crops and not self.use_attn_mask and type(image_encoder) is CLIPViT:
+            # Permutations share a crop. ViT has no batch-dependent layers.
+            crops = torch.cat(input_to_clip, dim=0)
+            features, tokens = image_encoder.encode_image(
+                crops, normalize=True, return_tokens=True)
+            repeats = [count for image_groups in seqs_split_by_group for count in image_groups]
+            group_ids = [group_id for group_id, count in enumerate(repeats) for _ in range(count)]
+            indices = torch.tensor(group_ids, dtype=torch.long, device=crops.device)
+            return features.index_select(0, indices), tokens.index_select(0, indices)
+
         repeated_crops, attn_masks = multi_apply(repeat_crops_and_get_att_mask,
                                                  input_to_clip, seqs_split_by_group,
                                                  normed_boxes_split_by_perms,
@@ -199,11 +224,9 @@ class BaronKD(BaronBase):
         normed_boxes_split_by_perms = [normed_boxes_.split(preds_split_by_perms_, dim=0)
                                        for normed_boxes_, preds_split_by_perms_
                                        in zip(normed_boxes, preds_split_by_perms)]
-        # torch.cat(normed_boxes).split(preds_split_by_perms, dim=0)
         preds_split_by_perms = [p for b in preds_split_by_perms for p in b]
-        word_sequences = pseudo_words.split(preds_split_by_perms, dim=0)
-        word_masks = word_masks.split(preds_split_by_perms, dim=0)
-        word_sequences = [seq.flatten(0, 1)[wm.flatten(0, 1)] for seq, wm in zip(word_sequences, word_masks)]
+        word_sequences, num_words_per_pred = split_kept_words(
+            pseudo_words, word_masks, preds_split_by_perms)
         context_length = max([seq.shape[0] for seq in word_sequences])
         teacher_boxes = normed_boxes_split_by_perms
         projection_stats = {}
@@ -284,7 +307,6 @@ class BaronKD(BaronBase):
             clip_patch_features = F.normalize(roi_align(
                 clip_image_tokens, bbox2roi(patch_boxes).to(clip_image_tokens.dtype), (1, 1),
                 float(clip_image_tokens.shape[-1]), 2, 'avg', True)[..., 0, 0], dim=-1)
-            num_words_per_pred = [wm.sum(-1).tolist() for wm in word_masks]
             clip_word_features = [tk.split(spl) for (tk, spl)
                                   in zip(clip_word_tokens, num_words_per_pred)]
             clip_word_features = F.normalize(torch.stack([feat.mean(0).float()

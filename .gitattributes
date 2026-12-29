@@ -1,2 +1,9 @@
 # Preserve the teacher archive bytes checked by the pseudo-box builder.
 data/pseudo_sources/** -text
+
+# Training and analysis manifests check raw bytes on both Windows and Linux.
+tools/erp_tiny/*.py text eol=lf
+configs/baron/ov_erp/tiny/** text eol=lf
+configs/baron/ov_erp/transfer/** text eol=lf
+tests/test_erp_tiny_*.py text eol=lf
+docs/ERP_TINY_RELEASE.md text eol=lf

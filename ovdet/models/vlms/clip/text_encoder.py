@@ -177,8 +177,9 @@ class CLIPTextEncoder(BaseModule):
             word_tokens = word_tokens.permute(1, 0, 2)  # LND -> NLD
             word_tokens = self.ln_final(word_tokens)
             word_tokens = word_tokens @ self.text_projection
+            # Python slice bounds belong on the CPU. Read them in one transfer.
             word_tokens = [seq[1:end_token_id]
-                           for seq, end_token_id in zip(word_tokens, end_token_ids)]
+                           for seq, end_token_id in zip(word_tokens, end_token_ids.tolist())]
             return out, word_tokens
         else:
             assert word_tokens is None

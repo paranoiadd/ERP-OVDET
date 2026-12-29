@@ -66,14 +66,17 @@ class OVDTwoStageDetector(TwoStageDetector):
                 losses.update({k + f'_{batch_name}': v})
         return losses
 
-    def det_loss(self, x, batch_data_samples):
+    def det_loss(self, x, batch_data_samples, rpn_data_samples=None):
         losses = dict()
 
         # RPN forward and loss
         if self.with_rpn:
             proposal_cfg = self.train_cfg.get('rpn_proposal',
                                               self.test_cfg.rpn)
-            rpn_data_samples = copy.deepcopy(batch_data_samples)
+            # Class-agnostic proposal supervision can differ from the RoI targets.
+            if rpn_data_samples is None:
+                rpn_data_samples = batch_data_samples
+            rpn_data_samples = copy.deepcopy(rpn_data_samples)
             # set cat_id of gt_labels to 0 in RPN
             for data_sample in rpn_data_samples:
                 data_sample.gt_instances.labels = \
