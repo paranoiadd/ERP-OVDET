@@ -1,0 +1,38 @@
+{
+  "table_sha256": "7081cf2ec529a08fefdb3835d26201ec0a684cf5e74706cc9a8a9a67a1485e54",
+  "jobs": [
+    "v_focus_band_joint",
+    "f_dense_focus_fixed3",
+    "f_dense_focus_check",
+    "v_base_band_joint",
+    "v_dense_band_joint",
+    "v_crop_band_joint",
+    "v_frames_band_joint",
+    "y_focus_band_joint",
+    "y_base_band_joint",
+    "y_dense_band_joint",
+    "y_crop_band_joint",
+    "y_frames_band_joint",
+    "z_focus_source_budget",
+    "v_focus_resfull_pair",
+    "v_focus_resthin_pair",
+    "z_focus_source_band"
+  ],
+  "size_sha256": "a7051711fd7eae1b371f19d6094b8ede444195cac84b3eb6b863ddda4b0b0daf",
+  "size_jobs": [
+    "v_focus_band_joint",
+    "v_focus_resfull_pair",
+    "v_focus_resthin_pair",
+    "z_focus_source_budget",
+    "f_dense_focus_fixed3",
+    "v_base_band_joint",
+    "v_dense_band_joint",
+    "v_crop_band_joint",
+    "v_frames_band_joint",
+    "y_focus_band_joint",
+    "y_base_band_joint",
+    "y_dense_band_joint",
+    "y_crop_band_joint",
+    "y_frames_band_joint"
+  ]
+}

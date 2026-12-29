@@ -1,0 +1,14 @@
+{
+  "jobs": [
+    "ag_student",
+    "ray_clip_dual_own_sphere",
+    "ag_dual",
+    "ag_clip_dual",
+    "ag_clip_dual_bands",
+    "ag_clip_student",
+    "ag_focus",
+    "ray_dual_own_sphere",
+    "ray_clip_student_sphere",
+    "ag_clip_student_bands"
+  ]
+}

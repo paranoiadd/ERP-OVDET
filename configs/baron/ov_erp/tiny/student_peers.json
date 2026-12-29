@@ -1,0 +1,40 @@
+{
+  "modes": [
+    "scores",
+    "positions",
+    "both",
+    "proposals"
+  ],
+  "arms": {
+    "seeds_3407": [
+      "sc_rb_tight_boxes",
+      "sc_rb_tight_3408_boxes",
+      "sc_rb_tight_3409_boxes"
+    ],
+    "recipes_3407": [
+      "sc_rb_tight_boxes",
+      "sc_rb_context_boxes",
+      "sc_student_boxes"
+    ],
+    "seeds_3408": [
+      "sc_rb_tight_3408_boxes",
+      "sc_rb_tight_boxes",
+      "sc_rb_tight_3409_boxes"
+    ],
+    "recipes_3408": [
+      "sc_rb_tight_3408_boxes",
+      "sc_rb_context_3408_boxes",
+      "sc_student_3408_boxes"
+    ],
+    "seeds_3409": [
+      "sc_rb_tight_3409_boxes",
+      "sc_rb_tight_boxes",
+      "sc_rb_tight_3408_boxes"
+    ],
+    "recipes_3409": [
+      "sc_rb_tight_3409_boxes",
+      "sc_rb_context_3409_boxes",
+      "sc_student_3409_boxes"
+    ]
+  }
+}

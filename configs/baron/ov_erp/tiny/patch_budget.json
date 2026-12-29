@@ -1,0 +1,42 @@
+{
+  "jobs": [
+    "cpu_p_band_sector",
+    "v_focus_band_joint",
+    "dual_v_focus_band_joint_anchor",
+    "ax_v_focus_band_joint_vote_guard"
+  ],
+  "variants": {
+    "random4": [
+      4,
+      "random"
+    ],
+    "score4": [
+      4,
+      "score"
+    ],
+    "ent4": [
+      4,
+      "uncertain"
+    ],
+    "tiny4": [
+      4,
+      "tiny"
+    ],
+    "class4": [
+      4,
+      "diverse"
+    ],
+    "tiny1": [
+      1,
+      "tiny"
+    ],
+    "tiny8": [
+      8,
+      "tiny"
+    ],
+    "tiny16": [
+      16,
+      "tiny"
+    ]
+  }
+}

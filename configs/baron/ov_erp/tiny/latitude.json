@@ -1,0 +1,236 @@
+{
+  "queue": [
+    {
+      "id": "n90",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "native",
+      "minutes": 14,
+      "steps": 0,
+      "seed": 3407,
+      "description": "原生 1333，复查固定权重"
+    },
+    {
+      "id": "t_control",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅微调基线，统一重置优化器和学习率"
+    },
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "lat_native",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "lat_native",
+      "minutes": 20,
+      "steps": 0,
+      "seed": 3407,
+      "description": "纬度非均匀采样，原生像素预算"
+    },
+    {
+      "id": "lat_focus",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "lat_focus",
+      "minutes": 20,
+      "steps": 0,
+      "seed": 3407,
+      "description": "中间高采样，1.5 倍整图像素预算"
+    },
+    {
+      "id": "lat_flat",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "lat_flat",
+      "minutes": 20,
+      "steps": 0,
+      "seed": 3407,
+      "description": "同尺寸均匀压缩高度"
+    },
+    {
+      "id": "lat_cut",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "lat_cut",
+      "minutes": 20,
+      "steps": 0,
+      "seed": 3407,
+      "description": "同尺寸只取中央 56.25% 高度"
+    },
+    {
+      "id": "t_dense",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅增加训练图的小目标教师框"
+    },
+    {
+      "id": "warm_lat",
+      "action": "smoke",
+      "config": "latitude",
+      "profile": "native",
+      "source": "last",
+      "steps": 8,
+      "minutes": 12,
+      "seed": 3407,
+      "description": "8 步核对非线性纬度映射、伪框变换与反向梯度"
+    },
+    {
+      "id": "i_control",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "native",
+      "minutes": 15,
+      "steps": 0,
+      "seed": 3407,
+      "description": "重新加载微调对照，验证原生预测一致性"
+    },
+    {
+      "id": "l_control",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "lat_native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "微调对照单次纬度推理"
+    },
+    {
+      "id": "t_lat",
+      "action": "train",
+      "config": "latitude",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "原生像素预算全程按纬度采样，用原生验证"
+    },
+    {
+      "id": "l_lat",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_lat",
+      "profile": "lat_native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "训练和验证采用相同纬度映射"
+    },
+    {
+      "id": "l_mild_control",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "lat_mild",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "微调对照的弱纬度映射"
+    },
+    {
+      "id": "t_lat_mild",
+      "action": "train",
+      "config": "latitude_mild",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "中段 1.2 倍弱纬度映射，用原生验证"
+    },
+    {
+      "id": "l_lat_mild",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_lat_mild",
+      "profile": "lat_mild",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "训练和验证均为同像素弱纬度映射"
+    },
+    {
+      "id": "t_lat_half",
+      "action": "train",
+      "config": "latitude_half",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "半数检测训练采用纬度重采样，用原生验证"
+    },
+    {
+      "id": "l_lat_half",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_lat_half",
+      "profile": "lat_native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "混合训练后按纬度采样推理"
+    },
+    {
+      "id": "l_dense",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense",
+      "profile": "lat_native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密伪框的单次纬度推理"
+    },
+    {
+      "id": "t_dense_lat",
+      "action": "train",
+      "config": "dense_latitude",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "加密伪框与纬度采样，用原生验证"
+    },
+    {
+      "id": "l_dense_lat",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_lat",
+      "profile": "lat_native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密伪框与训练推理一致的纬度映射"
+    }
+  ],
+  "final": true
+}

@@ -1,0 +1,49 @@
+{
+  "queue": [
+    {
+      "id": "b70",
+      "action": "infer",
+      "config": "world_full",
+      "source": "best",
+      "profile": "native",
+      "minutes": 15,
+      "steps": 0,
+      "seed": 3407,
+      "description": "历史按 Novel AP50 选优的第 70000 步原生整图"
+    },
+    {
+      "id": "b_cap3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "best",
+      "profile": "combo_cap3",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "历史选优权重与自动倍率"
+    },
+    {
+      "id": "b_align_odds",
+      "action": "infer",
+      "config": "world_full",
+      "source": "best",
+      "profile": "combo_align_odds",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "历史选优权重与双尺度坐标及赔率校准"
+    },
+    {
+      "id": "b_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "best",
+      "profile": "combo_multi_vote",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "历史选优权重与多尺度投票"
+    }
+  ],
+  "final": true
+}

@@ -1,0 +1,104 @@
+{
+  "queue": [
+    {
+      "id": "t_control",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅微调基线，统一重置优化器和学习率"
+    },
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "t_dense",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅增加训练图的小目标教师框"
+    },
+    {
+      "id": "t_dense_focus",
+      "action": "train",
+      "config": "dense_focus",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "新教师框与小目标引导窗口"
+    },
+    {
+      "id": "micro_probe",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "micro_probe",
+      "minutes": 12,
+      "steps": 0,
+      "seed": 3407,
+      "description": "训练集 9 种图像尺寸短跑，检查窄窗口投票及伪框坐标"
+    },
+    {
+      "id": "micro",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "micro_views",
+      "minutes": 105,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅在训练集用 4 倍与 6 倍窄窗口补充小框，重叠同倍率只投一票"
+    },
+    {
+      "id": "warm_micro",
+      "action": "smoke",
+      "config": "micro_focus",
+      "profile": "native",
+      "source": "last",
+      "steps": 8,
+      "minutes": 12,
+      "seed": 3407,
+      "description": "8 步小框引导短跑，检查跨倍率伪框与教师监督"
+    },
+    {
+      "id": "t_micro_focus",
+      "action": "train",
+      "config": "micro_focus",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "跨倍率确认伪框与小框引导，和 t_dense_focus 对照"
+    },
+    {
+      "id": "t_micro",
+      "action": "train",
+      "config": "micro",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "跨倍率确认伪框，和 t_dense 对照"
+    }
+  ],
+  "final": true
+}

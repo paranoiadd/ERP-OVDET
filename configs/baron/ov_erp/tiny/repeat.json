@@ -1,0 +1,214 @@
+{
+  "queue": [
+    {
+      "id": "t_control",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅微调基线，统一重置优化器和学习率"
+    },
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "t_focus",
+      "action": "train",
+      "config": "focus",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "优先新类小伪框，水平环绕放大"
+    },
+    {
+      "id": "t_dense",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅增加训练图的小目标教师框"
+    },
+    {
+      "id": "t_dense_focus",
+      "action": "train",
+      "config": "dense_focus",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "新教师框与小目标引导窗口"
+    },
+    {
+      "id": "t_recover",
+      "action": "train",
+      "config": "recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "恢复无人工 Base 框且各尺度都有新类监督的图"
+    },
+    {
+      "id": "t_dense_recover",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "恢复有可靠伪框的图，使用加密训练伪框"
+    },
+    {
+      "id": "t_control_3408",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3408,
+      "description": "微调复验 3408，同预算对照"
+    },
+    {
+      "id": "t_dense_3408",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3408,
+      "description": "微调复验 3408，只加密训练伪框"
+    },
+    {
+      "id": "t_dense_recover_3408",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3408,
+      "description": "微调复验 3408，加密伪框加图像恢复"
+    },
+    {
+      "id": "t_recover_3408",
+      "action": "train",
+      "config": "recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3408,
+      "description": "微调复验 3408，原教师加图像恢复"
+    },
+    {
+      "id": "t_focus_3408",
+      "action": "train",
+      "config": "focus",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3408,
+      "description": "微调复验 3408，小框引导与水平环绕"
+    },
+    {
+      "id": "t_dense_focus_3408",
+      "action": "train",
+      "config": "dense_focus",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3408,
+      "description": "微调复验 3408，加密伪框与小框引导"
+    },
+    {
+      "id": "t_control_3409",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3409,
+      "description": "微调复验 3409，同预算对照"
+    },
+    {
+      "id": "t_dense_3409",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3409,
+      "description": "微调复验 3409，只加密训练伪框"
+    },
+    {
+      "id": "t_dense_recover_3409",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3409,
+      "description": "微调复验 3409，加密伪框加图像恢复"
+    },
+    {
+      "id": "t_recover_3409",
+      "action": "train",
+      "config": "recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3409,
+      "description": "微调复验 3409，原教师加图像恢复"
+    },
+    {
+      "id": "t_focus_3409",
+      "action": "train",
+      "config": "focus",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3409,
+      "description": "微调复验 3409，小框引导与水平环绕"
+    },
+    {
+      "id": "t_dense_focus_3409",
+      "action": "train",
+      "config": "dense_focus",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3409,
+      "description": "微调复验 3409，加密伪框与小框引导"
+    }
+  ],
+  "final": true
+}

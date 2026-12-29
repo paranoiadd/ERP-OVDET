@@ -1,0 +1,71 @@
+{
+  "sha256": {
+    "micro": "778de58e06a194e56e14f0e6c38c0eb9d7040921f5f7d946aee3f10b703f444e",
+    "teacher": "ade0cbedc07b7082f35d4c71d77ef53aa2c029e613a2f2f6108cba0cbbe742fa",
+    "sector": "7081cf2ec529a08fefdb3835d26201ec0a684cf5e74706cc9a8a9a67a1485e54"
+  },
+  "panels": {
+    "main": {
+      "jobs": [
+        "v_focus_band_joint",
+        "v_focus_resfull_pair",
+        "v_focus_resthin_pair",
+        "y_focus_band_joint"
+      ],
+      "methods": [
+        "none",
+        "sector",
+        "micro_base",
+        "micro_pooled",
+        "micro_aspect",
+        "micro_elevation",
+        "micro_joint",
+        "micro_angular",
+        "micro_shuffle",
+        "teacher_angular",
+        "sector_micro_angular",
+        "sector_micro_shuffle",
+        "sector_teacher_angular"
+      ]
+    },
+    "controls": {
+      "jobs": [
+        "v_base_band_joint",
+        "v_dense_band_joint",
+        "v_crop_band_joint",
+        "v_frames_band_joint",
+        "y_base_band_joint",
+        "y_dense_band_joint",
+        "y_crop_band_joint",
+        "y_frames_band_joint"
+      ],
+      "methods": [
+        "none",
+        "sector",
+        "micro_angular",
+        "sector_micro_angular",
+        "sector_micro_shuffle"
+      ]
+    },
+    "seeds": {
+      "jobs": [
+        "y_d_budget",
+        "y_d_budget_3408",
+        "y_d_budget_3409",
+        "y_c_budget",
+        "y_r_budget",
+        "y_c_budget_3408",
+        "y_r_budget_3408",
+        "y_c_budget_3409",
+        "y_r_budget_3409"
+      ],
+      "methods": [
+        "none",
+        "sector",
+        "micro_angular",
+        "sector_micro_angular",
+        "sector_micro_shuffle"
+      ]
+    }
+  }
+}

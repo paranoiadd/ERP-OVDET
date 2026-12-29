@@ -1,0 +1,224 @@
+{
+  "queue": [
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "f_dense_focus",
+      "action": "train",
+      "config": "fresh_dense_focus",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，SoCo 起点 90000 步"
+    },
+    {
+      "id": "f_dense_focus_check",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，末步原生独立重载"
+    },
+    {
+      "id": "r_frames",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "f_dense_focus",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "加密加裁剪 90k 后 回到整图并恢复有监督的训练图，再微调 4000 步"
+    },
+    {
+      "id": "v_focus_band_joint",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_band_joint",
+      "minutes": 39,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密与裁剪 90k，中间 4/9 高，三尺度投票后修正坐标和分数"
+    },
+    {
+      "id": "v_focus_resfull_pair",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_resfull_pair",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密与裁剪 90k，三倍整图修正坐标或 4/9 高四点五倍"
+    },
+    {
+      "id": "v_focus_resthin_pair",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_resthin_pair",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密与裁剪 90k，1/4 高三倍修正坐标或 4/9 高四点五倍"
+    },
+    {
+      "id": "r_frames_check",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_frames",
+      "profile": "native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "恢复整图与补回图片，核验 4k 权重独立重载"
+    },
+    {
+      "id": "y_focus_band_joint",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_budget_band_joint",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "f_dense_focus，常规图二倍整图加三倍中间带并校准坐标与分数，大图改用 4.5 倍中间带"
+    },
+    {
+      "id": "y_frames_band_joint",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_frames",
+      "profile": "combo_nested_budget_band_joint",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "r_frames，常规图二倍整图加三倍中间带并校准坐标与分数，大图改用 4.5 倍中间带"
+    },
+    {
+      "id": "sel_band_sector_late",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_prior_band_sector_late",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "v_focus_band_joint，方向校准后再取前 100 个框，类别统一竞争"
+    },
+    {
+      "id": "sel_band_protected",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_prior_band_protected",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "v_focus_band_joint，方向校准后再取前 100 个框，保留全部原始 Base 框"
+    },
+    {
+      "id": "sel_full_sector_late",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_prior_full_sector_late",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "v_focus_resfull_pair，方向校准后再取前 100 个框，类别统一竞争"
+    },
+    {
+      "id": "sel_full_protected",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_prior_full_protected",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "v_focus_resfull_pair，方向校准后再取前 100 个框，保留全部原始 Base 框"
+    },
+    {
+      "id": "sel_thin_sector_late",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_prior_thin_sector_late",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "v_focus_resthin_pair，方向校准后再取前 100 个框，类别统一竞争"
+    },
+    {
+      "id": "sel_thin_protected",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_prior_thin_protected",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "v_focus_resthin_pair，方向校准后再取前 100 个框，保留全部原始 Base 框"
+    },
+    {
+      "id": "sel_budget_sector_late",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_prior_budget_sector_late",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "y_focus_band_joint，方向校准后再取前 100 个框，类别统一竞争"
+    },
+    {
+      "id": "sel_budget_protected",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_nested_prior_budget_protected",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "y_focus_band_joint，方向校准后再取前 100 个框，保留全部原始 Base 框"
+    },
+    {
+      "id": "sel_frames_sector_late",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_frames",
+      "profile": "combo_nested_prior_budget_sector_late",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "y_frames_band_joint，方向校准后再取前 100 个框，类别统一竞争"
+    },
+    {
+      "id": "sel_frames_protected",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_frames",
+      "profile": "combo_nested_prior_budget_protected",
+      "minutes": 41,
+      "steps": 0,
+      "seed": 3407,
+      "description": "y_frames_band_joint，方向校准后再取前 100 个框，保留全部原始 Base 框"
+    }
+  ]
+}

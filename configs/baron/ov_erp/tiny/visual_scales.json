@@ -1,0 +1,36 @@
+{
+  "model": "9182d780d21866506b019a4a5e390567bdc5f77cd795ac81d3e572d67cd2fd99",
+  "inputs": {
+    "sc_rb_tight_boxes": [
+      "sc_rb_tight_boxes"
+    ],
+    "sc_rb_context_boxes": [
+      "sc_rb_context_boxes"
+    ],
+    "sc_rb_tight_3408_boxes": [
+      "sc_rb_tight_3408_boxes"
+    ],
+    "sc_rb_tight_3409_boxes": [
+      "sc_rb_tight_3409_boxes"
+    ]
+  },
+  "panels": {
+    "scale": {
+      "jobs": [
+        "sc_rb_tight_boxes",
+        "sc_rb_context_boxes",
+        "sc_rb_tight_3408_boxes",
+        "sc_rb_tight_3409_boxes"
+      ],
+      "methods": [
+        "original",
+        "tangent",
+        "joint",
+        "shuffle",
+        "joint50",
+        "base",
+        "proxy"
+      ]
+    }
+  }
+}

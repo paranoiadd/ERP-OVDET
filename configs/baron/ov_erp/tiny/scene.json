@@ -1,0 +1,82 @@
+{
+  "queue": [
+    {
+      "id": "e_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "固定 90k，仅用 Base 训练统计决定第二档细节"
+    },
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "f_dense_focus",
+      "action": "train",
+      "config": "fresh_dense_focus",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，SoCo 起点 90000 步"
+    },
+    {
+      "id": "f_dense_focus_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密与小框引导 90k，仅用 Base 训练统计决定第二档细节"
+    },
+    {
+      "id": "f_dense",
+      "action": "train",
+      "config": "fresh_dense",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "仅加密训练伪框，SoCo 起点 90000 步"
+    },
+    {
+      "id": "f_dense_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密 90k，仅用 Base 训练统计决定第二档细节"
+    },
+    {
+      "id": "b_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "best",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "历史选优 70k，仅用 Base 训练统计决定第二档细节"
+    }
+  ],
+  "final": true
+}

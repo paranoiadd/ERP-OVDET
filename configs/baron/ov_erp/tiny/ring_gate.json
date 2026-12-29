@@ -1,0 +1,15 @@
+{
+  "gate_sha256": "194617d1b8e0dd02d5e1ed71fbdb6f8c5d3ac18f6445b9510e45e52fd13777ea",
+  "methods": [
+    "linear",
+    "bands",
+    "combined"
+  ],
+  "seeds": [
+    3407,
+    3408,
+    3409
+  ],
+  "family": "rb_context",
+  "recovery": "confident"
+}

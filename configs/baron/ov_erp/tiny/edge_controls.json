@@ -1,0 +1,31 @@
+{
+  "model": "b3cd08d6772a35e32cefc79926420d8958cc38eb46987ae131d59e4611e52961",
+  "geometry": {
+    "ad_y_frames_band_joint_protected": {
+      "student": "ad_y_frames_band_joint_protected"
+    },
+    "ad_y_focus_band_joint_protected": {
+      "student": "ad_y_focus_band_joint_protected"
+    },
+    "x_teacher": {
+      "teacher": "x_teacher"
+    },
+    "ax_y_frames_band_joint_vote_sector": {
+      "student": "y_frames_band_joint",
+      "teacher": "x_teacher"
+    },
+    "ax_v_focus_resfull_pair_vote_sector": {
+      "student": "v_focus_resfull_pair",
+      "teacher": "x_teacher"
+    }
+  },
+  "transfer": [
+    "n90",
+    "f_dense_focus_check",
+    "y_focus_band_joint",
+    "y_frames_band_joint",
+    "ad_v_focus_resfull_pair_protected",
+    "ad_y_focus_band_joint_protected",
+    "ad_y_frames_band_joint_protected"
+  ]
+}

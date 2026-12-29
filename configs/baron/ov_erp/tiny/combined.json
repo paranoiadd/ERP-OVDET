@@ -1,0 +1,137 @@
+{
+  "queue": [
+    {
+      "id": "t_control",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅微调基线，统一重置优化器和学习率"
+    },
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "t_dense_recover",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "恢复有可靠伪框的图，使用加密训练伪框"
+    },
+    {
+      "id": "e_tiles",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_tiles",
+      "minutes": 27,
+      "steps": 0,
+      "seed": 3407,
+      "description": "中等分辨率切换普通三窗，最高分辨率保持 3 倍"
+    },
+    {
+      "id": "e_mid2",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_mid2",
+      "minutes": 26,
+      "steps": 0,
+      "seed": 3407,
+      "description": "中等分辨率采用 2 倍整图，最高分辨率保持 3 倍"
+    },
+    {
+      "id": "e_odds",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_odds",
+      "minutes": 24,
+      "steps": 0,
+      "seed": 3407,
+      "description": "上下文修正应用于赔率，保留高置信细节"
+    },
+    {
+      "id": "i_c_cap3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "combo_cap3",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "微调对照与自动倍率"
+    },
+    {
+      "id": "i_r_cap3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover",
+      "profile": "combo_cap3",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密恢复与自动倍率"
+    },
+    {
+      "id": "i_c_tiles",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "combo_tiles",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "微调对照与分辨率切换三窗"
+    },
+    {
+      "id": "i_r_tiles",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover",
+      "profile": "combo_tiles",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密恢复与分辨率切换三窗"
+    },
+    {
+      "id": "i_c_ctx",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "combo_ctx",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "微调对照与自动倍率与训练集上下文"
+    },
+    {
+      "id": "i_r_ctx",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover",
+      "profile": "combo_ctx",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密恢复与自动倍率与训练集上下文"
+    }
+  ],
+  "final": true
+}

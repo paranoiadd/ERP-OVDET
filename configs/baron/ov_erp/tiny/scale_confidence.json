@@ -1,0 +1,20 @@
+{
+  "sources": "scale_complement.json",
+  "families": [
+    "rb_tight",
+    "rb_context",
+    "student"
+  ],
+  "seeds": [
+    3407,
+    3408,
+    3409
+  ],
+  "cases": [
+    "original",
+    "neutral",
+    "mutual",
+    "upward",
+    "shuffled"
+  ]
+}

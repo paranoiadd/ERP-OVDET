@@ -1,0 +1,14 @@
+{
+  "model": "1c5b34c4ed8c0382cb80f71ff9a8e34af233ee0d1aec6e179d6f60a627b2192f",
+  "jobs": [
+    "v_focus_band_joint"
+  ],
+  "methods": [
+    "original",
+    "transition",
+    "joint",
+    "shuffle",
+    "forced",
+    "forced_shuffle"
+  ]
+}

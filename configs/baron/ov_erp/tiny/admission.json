@@ -1,0 +1,90 @@
+{
+  "sector": "7081cf2ec529a08fefdb3835d26201ec0a684cf5e74706cc9a8a9a67a1485e54",
+  "panels": {
+    "main": {
+      "jobs": [
+        "v_focus_band_joint",
+        "v_focus_resfull_pair",
+        "v_focus_resthin_pair",
+        "y_focus_band_joint"
+      ],
+      "methods": [
+        "original",
+        "sector_only",
+        "late",
+        "sector_late",
+        "protected",
+        "classes",
+        "neighborhood",
+        "novel_neighborhood"
+      ]
+    },
+    "transfer": {
+      "jobs": [
+        "v_base_band_joint",
+        "v_dense_band_joint",
+        "v_crop_band_joint",
+        "v_frames_band_joint",
+        "y_base_band_joint",
+        "y_dense_band_joint",
+        "y_crop_band_joint",
+        "y_frames_band_joint"
+      ],
+      "methods": [
+        "original",
+        "sector_only",
+        "sector_late",
+        "protected",
+        "neighborhood"
+      ]
+    },
+    "seeds": {
+      "jobs": [
+        "y_d_budget",
+        "y_d_budget_3408",
+        "y_d_budget_3409",
+        "y_c_budget",
+        "y_r_budget",
+        "y_c_budget_3408",
+        "y_r_budget_3408",
+        "y_c_budget_3409",
+        "y_r_budget_3409"
+      ],
+      "methods": [
+        "original",
+        "sector_only",
+        "sector_late",
+        "protected",
+        "neighborhood"
+      ]
+    },
+    "continuation": {
+      "jobs": [
+        "v_keep_band_joint",
+        "y_keep_band_joint",
+        "v_whole_band_joint",
+        "y_whole_band_joint",
+        "v_frames_band_joint",
+        "y_frames_band_joint",
+        "v_keep_band_joint_3408",
+        "y_keep_band_joint_3408",
+        "v_whole_band_joint_3408",
+        "y_whole_band_joint_3408",
+        "v_frames_band_joint_3408",
+        "y_frames_band_joint_3408",
+        "v_keep_band_joint_3409",
+        "y_keep_band_joint_3409",
+        "v_whole_band_joint_3409",
+        "y_whole_band_joint_3409",
+        "v_frames_band_joint_3409",
+        "y_frames_band_joint_3409"
+      ],
+      "methods": [
+        "original",
+        "sector_only",
+        "sector_late",
+        "protected"
+      ]
+    }
+  }
+}

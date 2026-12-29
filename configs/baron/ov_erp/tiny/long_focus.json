@@ -1,0 +1,93 @@
+{
+  "queue": [
+    {
+      "id": "f_focus",
+      "action": "train",
+      "config": "fresh_focus",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 780,
+      "seed": 3407,
+      "description": "仅引导裁剪，原版教师，SoCo 初始化 90000 步"
+    },
+    {
+      "id": "f_focus_check",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_focus",
+      "profile": "native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅引导裁剪，原版教师，原生末步独立加载"
+    },
+    {
+      "id": "f_focus_align",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_focus",
+      "profile": "combo_align_odds",
+      "minutes": 29,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅引导裁剪，原版教师，双尺度校准"
+    },
+    {
+      "id": "f_focus_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_focus",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅引导裁剪，原版教师，三尺度投票"
+    },
+    {
+      "id": "f_focus_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_focus",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅引导裁剪，原版教师，按场景选择倍率"
+    },
+    {
+      "id": "f_focus_overlap",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_focus",
+      "profile": "combo_multi_overlap",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅引导裁剪，原版教师，三尺度重叠重排"
+    },
+    {
+      "id": "f_focus_mild",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_focus",
+      "profile": "lat_mild",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅引导裁剪，原版教师，单次前向弱纬度映射"
+    },
+    {
+      "id": "f_focus_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_focus",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅引导裁剪，原版教师，原生整图与固定三倍融合"
+    }
+  ],
+  "final": true
+}

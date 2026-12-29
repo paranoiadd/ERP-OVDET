@@ -1,0 +1,236 @@
+{
+  "queue": [
+    {
+      "id": "t_control",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅微调基线，统一重置优化器和学习率"
+    },
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "t_dense",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅增加训练图的小目标教师框"
+    },
+    {
+      "id": "t_dense_recover",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "恢复有可靠伪框的图，使用加密训练伪框"
+    },
+    {
+      "id": "f_dense_focus",
+      "action": "train",
+      "config": "fresh_dense_focus",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，SoCo 起点 90000 步"
+    },
+    {
+      "id": "f_dense",
+      "action": "train",
+      "config": "fresh_dense",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "仅加密训练伪框，SoCo 起点 90000 步"
+    },
+    {
+      "id": "micro",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "micro_views",
+      "minutes": 105,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅在训练集用 4 倍与 6 倍窄窗口补充小框，重叠同倍率只投一票"
+    },
+    {
+      "id": "r_keep",
+      "action": "train",
+      "config": "dense_focus",
+      "profile": "native",
+      "source": "f_dense_focus",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "加密加裁剪 90k 后 继续引导裁剪，再微调 4000 步"
+    },
+    {
+      "id": "r_whole",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "f_dense_focus",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "加密加裁剪 90k 后 回到整图，再微调 4000 步"
+    },
+    {
+      "id": "r_frames",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "f_dense_focus",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "加密加裁剪 90k 后 回到整图并恢复有监督的训练图，再微调 4000 步"
+    },
+    {
+      "id": "f_micro_focus",
+      "action": "train",
+      "config": "fresh_micro_focus",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 820,
+      "seed": 3407,
+      "description": "窄窗跨倍率确认的小框与引导裁剪，SoCo 初始化 90000 步"
+    },
+    {
+      "id": "e_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "原版 90k，全图固定原生和三倍细节融合"
+    },
+    {
+      "id": "f_dense_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅加密 90k，全图固定原生和三倍细节融合"
+    },
+    {
+      "id": "f_dense_focus_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密加裁剪 90k，全图固定原生和三倍细节融合"
+    },
+    {
+      "id": "f_micro_focus_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_micro_focus",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗教师加裁剪 90k，全图固定原生和三倍细节融合"
+    },
+    {
+      "id": "r_keep_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_keep",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密加裁剪再训，全图固定原生和三倍细节融合"
+    },
+    {
+      "id": "r_whole_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_whole",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "恢复整图，全图固定原生和三倍细节融合"
+    },
+    {
+      "id": "r_frames_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_frames",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "整图并恢复训练图，全图固定原生和三倍细节融合"
+    },
+    {
+      "id": "i_c_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "原版微调 4k，全图固定原生和三倍细节融合"
+    },
+    {
+      "id": "i_d_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密微调 4k，全图固定原生和三倍细节融合"
+    },
+    {
+      "id": "i_r_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密并恢复图像微调 4k，全图固定原生和三倍细节融合"
+    }
+  ],
+  "final": true
+}

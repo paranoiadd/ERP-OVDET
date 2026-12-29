@@ -1,0 +1,45 @@
+{
+  "sector": "7081cf2ec529a08fefdb3835d26201ec0a684cf5e74706cc9a8a9a67a1485e54",
+  "pairs": {
+    "return": [
+      "y_focus_band_joint",
+      "y_frames_band_joint"
+    ],
+    "cropdense": [
+      "y_dense_band_joint",
+      "y_focus_band_joint"
+    ],
+    "cropbase": [
+      "y_base_band_joint",
+      "y_crop_band_joint"
+    ],
+    "densereg": [
+      "y_base_band_joint",
+      "y_dense_band_joint"
+    ],
+    "densecrop": [
+      "y_crop_band_joint",
+      "y_focus_band_joint"
+    ],
+    "return_3408": [
+      "y_focus_band_joint",
+      "y_frames_band_joint_3408"
+    ],
+    "return_3409": [
+      "y_focus_band_joint",
+      "y_frames_band_joint_3409"
+    ],
+    "warm_3407": [
+      "y_c_budget",
+      "y_d_budget"
+    ],
+    "warm_3408": [
+      "y_c_budget_3408",
+      "y_d_budget_3408"
+    ],
+    "warm_3409": [
+      "y_c_budget_3409",
+      "y_d_budget_3409"
+    ]
+  }
+}

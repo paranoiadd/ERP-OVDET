@@ -1,0 +1,104 @@
+{
+  "queue": [
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "micro",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "micro_views",
+      "minutes": 105,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅在训练集用 4 倍与 6 倍窄窗口补充小框，重叠同倍率只投一票"
+    },
+    {
+      "id": "f_micro_focus",
+      "action": "train",
+      "config": "fresh_micro_focus",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 820,
+      "seed": 3407,
+      "description": "窄窗跨倍率确认的小框与引导裁剪，SoCo 初始化 90000 步"
+    },
+    {
+      "id": "f_micro_focus_check",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_micro_focus",
+      "profile": "native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗跨倍率确认的小框与引导裁剪，原生末步独立加载"
+    },
+    {
+      "id": "f_micro_focus_align",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_micro_focus",
+      "profile": "combo_align_odds",
+      "minutes": 29,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗跨倍率确认的小框与引导裁剪，双尺度校准"
+    },
+    {
+      "id": "f_micro_focus_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_micro_focus",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗跨倍率确认的小框与引导裁剪，三尺度投票"
+    },
+    {
+      "id": "f_micro_focus_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_micro_focus",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗跨倍率确认的小框与引导裁剪，按场景选择倍率"
+    },
+    {
+      "id": "f_micro_focus_overlap",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_micro_focus",
+      "profile": "combo_multi_overlap",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗跨倍率确认的小框与引导裁剪，三尺度重叠重排"
+    },
+    {
+      "id": "f_micro_focus_mild",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_micro_focus",
+      "profile": "lat_mild",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗跨倍率确认的小框与引导裁剪，单次前向弱纬度映射"
+    }
+  ],
+  "final": true
+}

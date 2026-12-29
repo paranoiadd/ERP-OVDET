@@ -1,0 +1,148 @@
+{
+  "queue": [
+    {
+      "id": "t_control",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅微调基线，统一重置优化器和学习率"
+    },
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "t_dense",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅增加训练图的小目标教师框"
+    },
+    {
+      "id": "t_dense_recover",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "恢复有可靠伪框的图，使用加密训练伪框"
+    },
+    {
+      "id": "i_c_align",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "combo_align_odds",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 微调对照，双尺度坐标和共现校准"
+    },
+    {
+      "id": "i_d_align",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense",
+      "profile": "combo_align_odds",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 加密伪框，双尺度坐标和共现校准"
+    },
+    {
+      "id": "i_r_align",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover",
+      "profile": "combo_align_odds",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 加密和恢复图像，双尺度坐标和共现校准"
+    },
+    {
+      "id": "i_c_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "combo_multi_vote",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 微调对照，三尺度投票"
+    },
+    {
+      "id": "i_d_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense",
+      "profile": "combo_multi_vote",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 加密伪框，三尺度投票"
+    },
+    {
+      "id": "i_r_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover",
+      "profile": "combo_multi_vote",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 加密和恢复图像，三尺度投票"
+    },
+    {
+      "id": "i_c_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 微调对照，场景分配倍率"
+    },
+    {
+      "id": "i_d_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 加密伪框，场景分配倍率"
+    },
+    {
+      "id": "i_r_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 加密和恢复图像，场景分配倍率"
+    }
+  ],
+  "final": true
+}

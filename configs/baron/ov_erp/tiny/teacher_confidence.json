@@ -1,0 +1,18 @@
+{
+  "sources": "teacher_resolution.json",
+  "arms": [
+    "clip",
+    "dual",
+    "joint",
+    "focus",
+    "full",
+    "four",
+    "other"
+  ],
+  "modes": [
+    "anchor",
+    "soft",
+    "confident",
+    "opposite"
+  ]
+}

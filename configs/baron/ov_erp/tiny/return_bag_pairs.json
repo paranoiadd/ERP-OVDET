@@ -1,0 +1,257 @@
+{
+  "rb_tight": [
+    "r_whole",
+    "f_dense_focus"
+  ],
+  "rb_tight_fixed3": [
+    "rb_tight",
+    "r_whole_fixed3",
+    "f_dense_focus_fixed3"
+  ],
+  "yb_tight_band_joint": [
+    "rb_tight",
+    "rb_tight_fixed3",
+    "y_whole_band_joint",
+    "y_focus_band_joint"
+  ],
+  "rb_shift": [
+    "r_whole",
+    "f_dense_focus",
+    "rb_tight"
+  ],
+  "rb_shift_fixed3": [
+    "rb_shift",
+    "r_whole_fixed3",
+    "f_dense_focus_fixed3",
+    "rb_tight_fixed3"
+  ],
+  "yb_shift_band_joint": [
+    "rb_shift",
+    "rb_shift_fixed3",
+    "y_whole_band_joint",
+    "y_focus_band_joint",
+    "yb_tight_band_joint"
+  ],
+  "rb_context": [
+    "r_whole",
+    "f_dense_focus",
+    "rb_tight"
+  ],
+  "rb_context_fixed3": [
+    "rb_context",
+    "r_whole_fixed3",
+    "f_dense_focus_fixed3",
+    "rb_tight_fixed3"
+  ],
+  "yb_context_band_joint": [
+    "rb_context",
+    "rb_context_fixed3",
+    "y_whole_band_joint",
+    "y_focus_band_joint",
+    "yb_tight_band_joint"
+  ],
+  "rb_tight_3408": [
+    "r_whole_3408",
+    "f_dense_focus"
+  ],
+  "rb_tight_fixed3_3408": [
+    "rb_tight_3408",
+    "r_whole_fixed3_3408",
+    "f_dense_focus_fixed3"
+  ],
+  "yb_tight_band_joint_3408": [
+    "rb_tight_3408",
+    "rb_tight_fixed3_3408",
+    "y_whole_band_joint_3408",
+    "y_focus_band_joint"
+  ],
+  "rb_shift_3408": [
+    "r_whole_3408",
+    "f_dense_focus",
+    "rb_tight_3408"
+  ],
+  "rb_shift_fixed3_3408": [
+    "rb_shift_3408",
+    "r_whole_fixed3_3408",
+    "f_dense_focus_fixed3",
+    "rb_tight_fixed3_3408"
+  ],
+  "yb_shift_band_joint_3408": [
+    "rb_shift_3408",
+    "rb_shift_fixed3_3408",
+    "y_whole_band_joint_3408",
+    "y_focus_band_joint",
+    "yb_tight_band_joint_3408"
+  ],
+  "rb_context_3408": [
+    "r_whole_3408",
+    "f_dense_focus",
+    "rb_tight_3408"
+  ],
+  "rb_context_fixed3_3408": [
+    "rb_context_3408",
+    "r_whole_fixed3_3408",
+    "f_dense_focus_fixed3",
+    "rb_tight_fixed3_3408"
+  ],
+  "yb_context_band_joint_3408": [
+    "rb_context_3408",
+    "rb_context_fixed3_3408",
+    "y_whole_band_joint_3408",
+    "y_focus_band_joint",
+    "yb_tight_band_joint_3408"
+  ],
+  "rb_tight_3409": [
+    "r_whole_3409",
+    "f_dense_focus"
+  ],
+  "rb_tight_fixed3_3409": [
+    "rb_tight_3409",
+    "r_whole_fixed3_3409",
+    "f_dense_focus_fixed3"
+  ],
+  "yb_tight_band_joint_3409": [
+    "rb_tight_3409",
+    "rb_tight_fixed3_3409",
+    "y_whole_band_joint_3409",
+    "y_focus_band_joint"
+  ],
+  "rb_shift_3409": [
+    "r_whole_3409",
+    "f_dense_focus",
+    "rb_tight_3409"
+  ],
+  "rb_shift_fixed3_3409": [
+    "rb_shift_3409",
+    "r_whole_fixed3_3409",
+    "f_dense_focus_fixed3",
+    "rb_tight_fixed3_3409"
+  ],
+  "yb_shift_band_joint_3409": [
+    "rb_shift_3409",
+    "rb_shift_fixed3_3409",
+    "y_whole_band_joint_3409",
+    "y_focus_band_joint",
+    "yb_tight_band_joint_3409"
+  ],
+  "rb_context_3409": [
+    "r_whole_3409",
+    "f_dense_focus",
+    "rb_tight_3409"
+  ],
+  "rb_context_fixed3_3409": [
+    "rb_context_3409",
+    "r_whole_fixed3_3409",
+    "f_dense_focus_fixed3",
+    "rb_tight_fixed3_3409"
+  ],
+  "yb_context_band_joint_3409": [
+    "rb_context_3409",
+    "rb_context_fixed3_3409",
+    "y_whole_band_joint_3409",
+    "y_focus_band_joint",
+    "yb_tight_band_joint_3409"
+  ],
+  "vb_tight_band_joint": [
+    "rb_tight_fixed3",
+    "v_whole_band_joint",
+    "yb_tight_band_joint"
+  ],
+  "zb_tight_band45": [
+    "rb_tight_fixed3",
+    "z_whole_band45",
+    "yb_tight_band_joint"
+  ],
+  "vb_shift_band_joint": [
+    "rb_shift_fixed3",
+    "v_whole_band_joint",
+    "vb_tight_band_joint",
+    "yb_shift_band_joint"
+  ],
+  "zb_shift_band45": [
+    "rb_shift_fixed3",
+    "z_whole_band45",
+    "zb_tight_band45",
+    "yb_shift_band_joint"
+  ],
+  "vb_context_band_joint": [
+    "rb_context_fixed3",
+    "v_whole_band_joint",
+    "vb_tight_band_joint",
+    "yb_context_band_joint"
+  ],
+  "zb_context_band45": [
+    "rb_context_fixed3",
+    "z_whole_band45",
+    "zb_tight_band45",
+    "yb_context_band_joint"
+  ],
+  "vb_tight_band_joint_3408": [
+    "rb_tight_fixed3_3408",
+    "v_whole_band_joint_3408",
+    "yb_tight_band_joint_3408"
+  ],
+  "zb_tight_band45_3408": [
+    "rb_tight_fixed3_3408",
+    "z_whole_band45_3408",
+    "yb_tight_band_joint_3408"
+  ],
+  "vb_shift_band_joint_3408": [
+    "rb_shift_fixed3_3408",
+    "v_whole_band_joint_3408",
+    "vb_tight_band_joint_3408",
+    "yb_shift_band_joint_3408"
+  ],
+  "zb_shift_band45_3408": [
+    "rb_shift_fixed3_3408",
+    "z_whole_band45_3408",
+    "zb_tight_band45_3408",
+    "yb_shift_band_joint_3408"
+  ],
+  "vb_context_band_joint_3408": [
+    "rb_context_fixed3_3408",
+    "v_whole_band_joint_3408",
+    "vb_tight_band_joint_3408",
+    "yb_context_band_joint_3408"
+  ],
+  "zb_context_band45_3408": [
+    "rb_context_fixed3_3408",
+    "z_whole_band45_3408",
+    "zb_tight_band45_3408",
+    "yb_context_band_joint_3408"
+  ],
+  "vb_tight_band_joint_3409": [
+    "rb_tight_fixed3_3409",
+    "v_whole_band_joint_3409",
+    "yb_tight_band_joint_3409"
+  ],
+  "zb_tight_band45_3409": [
+    "rb_tight_fixed3_3409",
+    "z_whole_band45_3409",
+    "yb_tight_band_joint_3409"
+  ],
+  "vb_shift_band_joint_3409": [
+    "rb_shift_fixed3_3409",
+    "v_whole_band_joint_3409",
+    "vb_tight_band_joint_3409",
+    "yb_shift_band_joint_3409"
+  ],
+  "zb_shift_band45_3409": [
+    "rb_shift_fixed3_3409",
+    "z_whole_band45_3409",
+    "zb_tight_band45_3409",
+    "yb_shift_band_joint_3409"
+  ],
+  "vb_context_band_joint_3409": [
+    "rb_context_fixed3_3409",
+    "v_whole_band_joint_3409",
+    "vb_tight_band_joint_3409",
+    "yb_context_band_joint_3409"
+  ],
+  "zb_context_band45_3409": [
+    "rb_context_fixed3_3409",
+    "z_whole_band45_3409",
+    "zb_tight_band45_3409",
+    "yb_context_band_joint_3409"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "model": "b3cd08d6772a35e32cefc79926420d8958cc38eb46987ae131d59e4611e52961",
+  "panels": {
+    "single": {
+      "x_teacher": {
+        "teacher": "x_teacher"
+      },
+      "ad_y_frames_band_joint_protected": {
+        "student": "ad_y_frames_band_joint_protected"
+      },
+      "ad_y_focus_band_joint_protected": {
+        "student": "ad_y_focus_band_joint_protected"
+      },
+      "ad_v_focus_resfull_pair_protected": {
+        "student": "ad_v_focus_resfull_pair_protected"
+      }
+    },
+    "dual": {
+      "ax_y_frames_band_joint_vote_sector": {
+        "student": "y_frames_band_joint",
+        "teacher": "x_teacher"
+      },
+      "ax_y_frames_band_joint_scaled": {
+        "student": "y_frames_band_joint",
+        "teacher": "x_teacher"
+      },
+      "ax_y_focus_band_joint_vote_scaled": {
+        "student": "y_focus_band_joint",
+        "teacher": "x_teacher"
+      },
+      "ax_y_focus_band_joint_vote_sector": {
+        "student": "y_focus_band_joint",
+        "teacher": "x_teacher"
+      },
+      "ax_v_focus_resfull_pair_vote_sector": {
+        "student": "v_focus_resfull_pair",
+        "teacher": "x_teacher"
+      }
+    },
+    "visual": {
+      "vq_ax_y_frames_band_joint_vote_sector_tangent": {
+        "student": "y_frames_band_joint",
+        "teacher": "x_teacher"
+      },
+      "vq_ax_y_focus_band_joint_vote_scaled_tangent": {
+        "student": "y_focus_band_joint",
+        "teacher": "x_teacher"
+      },
+      "vq_ax_y_focus_band_joint_vote_sector_tangent": {
+        "student": "y_focus_band_joint",
+        "teacher": "x_teacher"
+      },
+      "vq_ax_v_focus_resfull_pair_vote_sector_tangent": {
+        "student": "v_focus_resfull_pair",
+        "teacher": "x_teacher"
+      },
+      "vq_ad_y_frames_band_joint_protected_tangent": {
+        "student": "ad_y_frames_band_joint_protected"
+      },
+      "vq_ad_y_focus_band_joint_protected_tangent": {
+        "student": "ad_y_focus_band_joint_protected"
+      }
+    }
+  },
+  "methods": {
+    "single": [
+      "original",
+      "self",
+      "small_self",
+      "score_self",
+      "joint_self"
+    ],
+    "dual": [
+      "original",
+      "self",
+      "paired",
+      "sphere",
+      "small",
+      "score",
+      "joint",
+      "teacher_only",
+      "student_only",
+      "mean"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "queue": [
+    {
+      "id": "e_multi",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_multi_plain",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "相邻两个细节倍率与原生融合，不投票"
+    },
+    {
+      "id": "e_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_multi_vote",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "相邻细节视图同类一对一分数投票"
+    },
+    {
+      "id": "e_guard",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_multi_guard",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "双细节视图分数和坐标投票，按可见尺度处理不一致"
+    },
+    {
+      "id": "e_align_odds",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_align_odds",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "全局与一档细节的同类坐标校正及赔率校准"
+    }
+  ],
+  "final": true
+}

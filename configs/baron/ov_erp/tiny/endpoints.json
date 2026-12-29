@@ -1,0 +1,236 @@
+{
+  "queue": [
+    {
+      "id": "n90",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "native",
+      "minutes": 14,
+      "steps": 0,
+      "seed": 3407,
+      "description": "原生 1333，复查固定权重"
+    },
+    {
+      "id": "e_align_odds",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_align_odds",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "全局与一档细节的同类坐标校正及赔率校准"
+    },
+    {
+      "id": "e_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_multi_vote",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "相邻细节视图同类一对一分数投票"
+    },
+    {
+      "id": "e_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "固定 90k，仅用 Base 训练统计决定第二档细节"
+    },
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "f_dense_focus",
+      "action": "train",
+      "config": "fresh_dense_focus",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，SoCo 起点 90000 步"
+    },
+    {
+      "id": "f_dense_focus_check",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，末步原生独立重载"
+    },
+    {
+      "id": "f_dense_focus_align",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_align_odds",
+      "minutes": 29,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，两尺度坐标投票与上下文"
+    },
+    {
+      "id": "f_dense_focus_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，相邻细节尺度同类投票"
+    },
+    {
+      "id": "f_dense_focus_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密与小框引导 90k，仅用 Base 训练统计决定第二档细节"
+    },
+    {
+      "id": "f_dense",
+      "action": "train",
+      "config": "fresh_dense",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "仅加密训练伪框，SoCo 起点 90000 步"
+    },
+    {
+      "id": "f_dense_check",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅加密训练伪框，末步原生独立重载"
+    },
+    {
+      "id": "f_dense_align",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "combo_align_odds",
+      "minutes": 29,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅加密训练伪框，两尺度坐标投票与上下文"
+    },
+    {
+      "id": "f_dense_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅加密训练伪框，相邻细节尺度同类投票"
+    },
+    {
+      "id": "f_dense_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密 90k，仅用 Base 训练统计决定第二档细节"
+    },
+    {
+      "id": "e_binary",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_multi_binary",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "固定 90k，三尺度投票后按同类匹配重排"
+    },
+    {
+      "id": "e_overlap",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_multi_overlap",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "固定 90k，三尺度投票后按匹配框重叠程度重排"
+    },
+    {
+      "id": "f_dense_focus_binary",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_multi_binary",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密与裁剪 90k，三尺度投票后按同类匹配重排"
+    },
+    {
+      "id": "f_dense_focus_overlap",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_multi_overlap",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密与裁剪 90k，三尺度投票后按匹配框重叠程度重排"
+    },
+    {
+      "id": "f_dense_binary",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "combo_multi_binary",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密 90k，三尺度投票后按同类匹配重排"
+    },
+    {
+      "id": "f_dense_overlap",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "combo_multi_overlap",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密 90k，三尺度投票后按匹配框重叠程度重排"
+    }
+  ],
+  "final": true
+}

@@ -1,0 +1,71 @@
+{
+  "queue": [
+    {
+      "id": "t_control",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅微调基线，统一重置优化器和学习率"
+    },
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "t_dense",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅增加训练图的小目标教师框"
+    },
+    {
+      "id": "warm_detail",
+      "action": "smoke",
+      "config": "detail",
+      "profile": "native",
+      "source": "last",
+      "steps": 8,
+      "minutes": 12,
+      "seed": 3407,
+      "description": "8 步验证 8/16 像素附加锚框与原模型兼容"
+    },
+    {
+      "id": "t_detail",
+      "action": "train",
+      "config": "detail",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "新增 P2 小锚框预测层，其他训练设置与 t_control 相同"
+    },
+    {
+      "id": "t_dense_detail",
+      "action": "train",
+      "config": "dense_detail",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "小锚框预测层与训练集补充伪框组合"
+    }
+  ],
+  "final": true
+}

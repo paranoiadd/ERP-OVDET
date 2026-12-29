@@ -1,0 +1,115 @@
+{
+  "queue": [
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "t_dense",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅增加训练图的小目标教师框"
+    },
+    {
+      "id": "i_d_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense",
+      "profile": "combo_multi_vote",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 加密伪框，三尺度投票"
+    },
+    {
+      "id": "warm_bag",
+      "action": "smoke",
+      "config": "dense_bag_tight",
+      "profile": "native",
+      "source": "last",
+      "steps": 32,
+      "minutes": 12,
+      "seed": 3407,
+      "description": "加密教师，验证小目标蒸馏采样 32 步"
+    },
+    {
+      "id": "t_bag_tight",
+      "action": "train",
+      "config": "dense_bag_tight",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "固定加密微调，替换一个蒸馏区域为小伪框本身"
+    },
+    {
+      "id": "t_bag_shift",
+      "action": "train",
+      "config": "dense_bag_shift",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "固定加密微调，替换一个蒸馏区域为同纬度平移对照"
+    },
+    {
+      "id": "t_bag_context",
+      "action": "train",
+      "config": "dense_bag_context",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "固定加密微调，替换一个蒸馏区域为以小框为中心的两倍上下文"
+    },
+    {
+      "id": "i_bag_tight",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_bag_tight",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "蒸馏小框 tight 微调，三尺度投票"
+    },
+    {
+      "id": "i_bag_shift",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_bag_shift",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "蒸馏小框 shift 微调，三尺度投票"
+    },
+    {
+      "id": "i_bag_context",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_bag_context",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "蒸馏小框 context 微调，三尺度投票"
+    }
+  ],
+  "final": true
+}

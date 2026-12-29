@@ -1,0 +1,123 @@
+{
+  "comparisons": {
+    "p_focus_budget": [
+      "y_focus_band_joint",
+      "f_dense_focus_fixed3",
+      "v_focus_band_joint",
+      "n90",
+      "f_dense_focus_check",
+      "p_base_budget",
+      "p_dense_budget",
+      "p_crop_budget",
+      "p_frames_budget"
+    ],
+    "p_budget_global": [
+      "y_focus_band_joint",
+      "p_focus_budget"
+    ],
+    "p_budget_rotate": [
+      "y_focus_band_joint",
+      "p_focus_budget"
+    ],
+    "p_budget_shuffle": [
+      "y_focus_band_joint",
+      "p_focus_budget"
+    ],
+    "p_budget_size_sector": [
+      "y_focus_band_joint",
+      "p_focus_budget"
+    ],
+    "p_budget_size_shuffle": [
+      "y_focus_band_joint",
+      "p_focus_budget",
+      "p_budget_size_sector"
+    ],
+    "p_budget_size_global": [
+      "y_focus_band_joint",
+      "p_focus_budget"
+    ],
+    "p_budget_size_mix": [
+      "y_focus_band_joint",
+      "p_focus_budget"
+    ],
+    "p_band_sector": [
+      "v_focus_band_joint",
+      "p_focus_budget"
+    ],
+    "p_full_sector": [
+      "v_focus_resfull_pair",
+      "p_focus_budget"
+    ],
+    "p_full_size_sector": [
+      "v_focus_resfull_pair",
+      "p_full_sector"
+    ],
+    "p_thin_sector": [
+      "v_focus_resthin_pair",
+      "p_focus_budget"
+    ],
+    "p_thin_size_sector": [
+      "v_focus_resthin_pair",
+      "p_thin_sector"
+    ],
+    "p_thin_size_shuffle": [
+      "v_focus_resthin_pair",
+      "p_thin_sector",
+      "p_thin_size_sector"
+    ],
+    "p_base_budget": [
+      "y_base_band_joint"
+    ],
+    "p_dense_budget": [
+      "y_dense_band_joint"
+    ],
+    "p_crop_budget": [
+      "y_crop_band_joint"
+    ],
+    "p_frames_budget": [
+      "y_frames_band_joint"
+    ],
+    "p_c_budget": [
+      "y_c_budget",
+      "i_c_fixed3"
+    ],
+    "p_d_budget": [
+      "y_d_budget",
+      "i_d_fixed3",
+      "p_c_budget"
+    ],
+    "p_r_budget": [
+      "y_r_budget",
+      "i_r_fixed3",
+      "p_c_budget"
+    ],
+    "p_c_budget_3408": [
+      "y_c_budget_3408",
+      "i_c_fixed3_3408"
+    ],
+    "p_d_budget_3408": [
+      "y_d_budget_3408",
+      "i_d_fixed3_3408",
+      "p_c_budget_3408"
+    ],
+    "p_r_budget_3408": [
+      "y_r_budget_3408",
+      "i_r_fixed3_3408",
+      "p_c_budget_3408"
+    ],
+    "p_c_budget_3409": [
+      "y_c_budget_3409",
+      "i_c_fixed3_3409"
+    ],
+    "p_d_budget_3409": [
+      "y_d_budget_3409",
+      "i_d_fixed3_3409",
+      "p_c_budget_3409"
+    ],
+    "p_r_budget_3409": [
+      "y_r_budget_3409",
+      "i_r_fixed3_3409",
+      "p_c_budget_3409"
+    ]
+  }
+}

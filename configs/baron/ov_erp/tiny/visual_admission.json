@@ -1,0 +1,22 @@
+{
+  "sector": "7081cf2ec529a08fefdb3835d26201ec0a684cf5e74706cc9a8a9a67a1485e54",
+  "text": "407f939af32f8fd03f13c4c3ed1618caad9da926d5be162cc48899971e09642c",
+  "selector": "300a9bb28e1142a7bfebc49fa247692bd24dbfe36a12f1119e9cc03e303e946c",
+  "jobs": [
+    "y_frames_band_joint",
+    "y_focus_band_joint",
+    "v_focus_resfull_pair",
+    "v_focus_band_joint"
+  ],
+  "methods": [
+    "original",
+    "after",
+    "all",
+    "equal",
+    "after4",
+    "before4",
+    "before4_center",
+    "before4_value",
+    "equal_value"
+  ]
+}

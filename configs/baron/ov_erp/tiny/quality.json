@@ -1,0 +1,170 @@
+{
+  "queue": [
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "f_dense_focus",
+      "action": "train",
+      "config": "fresh_dense_focus",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，SoCo 起点 90000 步"
+    },
+    {
+      "id": "f_dense",
+      "action": "train",
+      "config": "fresh_dense",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "仅加密训练伪框，SoCo 起点 90000 步"
+    },
+    {
+      "id": "qv_orig_repeat",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_multi_quality_repeat",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "last 三尺度 Base 分数校准，跨尺度重复证据"
+    },
+    {
+      "id": "qv_orig_size",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_multi_quality_size",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "last 三尺度 Base 分数校准，尺寸可见性"
+    },
+    {
+      "id": "qv_orig_sphere",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_multi_quality_sphere",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "last 三尺度 Base 分数校准，纬度特征"
+    },
+    {
+      "id": "qv_orig_loose",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_multi_quality_loose",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "last 三尺度 Base 分数校准，单一 IoU 0.50 目标"
+    },
+    {
+      "id": "qv_focus_repeat",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_multi_quality_repeat",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "f_dense_focus 三尺度 Base 分数校准，跨尺度重复证据"
+    },
+    {
+      "id": "qv_focus_size",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_multi_quality_size",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "f_dense_focus 三尺度 Base 分数校准，尺寸可见性"
+    },
+    {
+      "id": "qv_focus_sphere",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_multi_quality_sphere",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "f_dense_focus 三尺度 Base 分数校准，纬度特征"
+    },
+    {
+      "id": "qv_focus_loose",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "combo_multi_quality_loose",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "f_dense_focus 三尺度 Base 分数校准，单一 IoU 0.50 目标"
+    },
+    {
+      "id": "qv_dense_repeat",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "combo_multi_quality_repeat",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "f_dense 三尺度 Base 分数校准，跨尺度重复证据"
+    },
+    {
+      "id": "qv_dense_size",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "combo_multi_quality_size",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "f_dense 三尺度 Base 分数校准，尺寸可见性"
+    },
+    {
+      "id": "qv_dense_sphere",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "combo_multi_quality_sphere",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "f_dense 三尺度 Base 分数校准，纬度特征"
+    },
+    {
+      "id": "qv_dense_loose",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "combo_multi_quality_loose",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "f_dense 三尺度 Base 分数校准，单一 IoU 0.50 目标"
+    }
+  ],
+  "final": true
+}

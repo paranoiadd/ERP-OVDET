@@ -1,0 +1,66 @@
+{
+  "sector": "7081cf2ec529a08fefdb3835d26201ec0a684cf5e74706cc9a8a9a67a1485e54",
+  "teacher": "d07c754448ee75ca0284f0ec0a26dcc8d14b3663bdbcba1d74f9fcfb87599327",
+  "panels": {
+    "main": {
+      "jobs": [
+        "v_focus_band_joint",
+        "y_focus_band_joint",
+        "n90"
+      ],
+      "methods": [
+        "teacher",
+        "teacher_self",
+        "teacher_scene",
+        "anchor",
+        "global",
+        "shuffle",
+        "sector",
+        "guard",
+        "protected",
+        "scaled",
+        "vote",
+        "vote_sector",
+        "vote_guard",
+        "vote_scaled"
+      ]
+    },
+    "transfer": {
+      "jobs": [
+        "v_focus_resfull_pair",
+        "v_frames_band_joint",
+        "y_frames_band_joint",
+        "y_keep_band_joint",
+        "r_keep_scene"
+      ],
+      "methods": [
+        "anchor",
+        "sector",
+        "protected",
+        "scaled",
+        "vote_sector",
+        "vote_guard"
+      ]
+    },
+    "seeds": {
+      "jobs": [
+        "y_c_budget",
+        "y_c_budget_3408",
+        "y_c_budget_3409",
+        "y_d_budget",
+        "y_d_budget_3408",
+        "y_d_budget_3409",
+        "y_r_budget",
+        "y_r_budget_3408",
+        "y_r_budget_3409"
+      ],
+      "methods": [
+        "anchor",
+        "sector",
+        "protected",
+        "scaled",
+        "vote_guard"
+      ]
+    }
+  }
+}

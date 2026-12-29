@@ -1,0 +1,203 @@
+{
+  "queue": [
+    {
+      "id": "n90",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "native",
+      "minutes": 14,
+      "steps": 0,
+      "seed": 3407,
+      "description": "原生 1333，复查固定权重"
+    },
+    {
+      "id": "s15",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "large",
+      "minutes": 18,
+      "steps": 0,
+      "seed": 3407,
+      "description": "长边上限 2000 的单次整图推理"
+    },
+    {
+      "id": "s20",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "double",
+      "minutes": 23,
+      "steps": 0,
+      "seed": 3407,
+      "description": "长边上限 2666 的单次整图推理"
+    },
+    {
+      "id": "flat2",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "flat2",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "三块平面中段，2 倍，屏蔽边缘截断框"
+    },
+    {
+      "id": "belt2",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "belt2",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "三块经度环绕中段，2 倍，严格 2:1 启用"
+    },
+    {
+      "id": "belt3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "belt3",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "四块经度环绕中段，3 倍，严格 2:1 启用"
+    },
+    {
+      "id": "s30",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "triple",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "3 倍整图，对照同倍率局部窗口"
+    },
+    {
+      "id": "e_pair15",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo15",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "端到端原生 + 1.5 倍，小框权重和同类支持度融合"
+    },
+    {
+      "id": "e_cap3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_cap3",
+      "minutes": 32,
+      "steps": 0,
+      "seed": 3407,
+      "description": "端到端按原图尺寸选择一个补充倍率，小图跳过"
+    },
+    {
+      "id": "e_ctx",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_ctx",
+      "minutes": 32,
+      "steps": 0,
+      "seed": 3407,
+      "description": "端到端自动倍率，训练集学习的跨类别上下文"
+    },
+    {
+      "id": "e_flat2",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_f2",
+      "minutes": 32,
+      "steps": 0,
+      "seed": 3407,
+      "description": "端到端原生与普通三窗融合，统一每图 100 框"
+    },
+    {
+      "id": "pad2",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "pad2",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "与环绕窗口同位置，超出左右边界的部分改用均值填充"
+    },
+    {
+      "id": "visible2",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "visible2",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "保留至少 80% 在画面内的单侧边界框"
+    },
+    {
+      "id": "flat3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "flat3",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "四块 3 倍局部窗口，按画幅平铺"
+    },
+    {
+      "id": "lat_native",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "lat_native",
+      "minutes": 20,
+      "steps": 0,
+      "seed": 3407,
+      "description": "纬度非均匀采样，原生像素预算"
+    },
+    {
+      "id": "lat_focus",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "lat_focus",
+      "minutes": 20,
+      "steps": 0,
+      "seed": 3407,
+      "description": "中间高采样，1.5 倍整图像素预算"
+    },
+    {
+      "id": "lat_flat",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "lat_flat",
+      "minutes": 20,
+      "steps": 0,
+      "seed": 3407,
+      "description": "同尺寸均匀压缩高度"
+    },
+    {
+      "id": "lat_cut",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "lat_cut",
+      "minutes": 20,
+      "steps": 0,
+      "seed": 3407,
+      "description": "同尺寸只取中央 56.25% 高度"
+    }
+  ],
+  "final": true
+}

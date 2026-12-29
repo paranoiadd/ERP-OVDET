@@ -1,0 +1,203 @@
+{
+  "queue": [
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "f_dense_focus",
+      "action": "train",
+      "config": "fresh_dense_focus",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，SoCo 起点 90000 步"
+    },
+    {
+      "id": "warm_return",
+      "action": "smoke",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "f_dense_focus",
+      "steps": 8,
+      "minutes": 10,
+      "seed": 3407,
+      "description": "加密加裁剪 90k 起点切回整图并恢复训练图，8 步验证"
+    },
+    {
+      "id": "r_keep",
+      "action": "train",
+      "config": "dense_focus",
+      "profile": "native",
+      "source": "f_dense_focus",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "加密加裁剪 90k 后 继续引导裁剪，再微调 4000 步"
+    },
+    {
+      "id": "r_whole",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "f_dense_focus",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "加密加裁剪 90k 后 回到整图，再微调 4000 步"
+    },
+    {
+      "id": "r_frames",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "f_dense_focus",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "加密加裁剪 90k 后 回到整图并恢复有监督的训练图，再微调 4000 步"
+    },
+    {
+      "id": "r_keep_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_keep",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 继续引导裁剪，三尺度投票"
+    },
+    {
+      "id": "r_whole_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_whole",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 回到整图，三尺度投票"
+    },
+    {
+      "id": "r_frames_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_frames",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 回到整图并恢复有监督的训练图，三尺度投票"
+    },
+    {
+      "id": "r_keep_align",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_keep",
+      "profile": "combo_align_odds",
+      "minutes": 29,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 继续引导裁剪，双尺度校准"
+    },
+    {
+      "id": "r_whole_align",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_whole",
+      "profile": "combo_align_odds",
+      "minutes": 29,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 回到整图，双尺度校准"
+    },
+    {
+      "id": "r_frames_align",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_frames",
+      "profile": "combo_align_odds",
+      "minutes": 29,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 回到整图并恢复有监督的训练图，双尺度校准"
+    },
+    {
+      "id": "r_keep_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_keep",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 继续引导裁剪，场景选择"
+    },
+    {
+      "id": "r_whole_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_whole",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 回到整图，场景选择"
+    },
+    {
+      "id": "r_frames_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_frames",
+      "profile": "combo_scene",
+      "minutes": 28,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 回到整图并恢复有监督的训练图，场景选择"
+    },
+    {
+      "id": "r_keep_overlap",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_keep",
+      "profile": "combo_multi_overlap",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 继续引导裁剪，三尺度重叠证据重排"
+    },
+    {
+      "id": "r_whole_overlap",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_whole",
+      "profile": "combo_multi_overlap",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 回到整图，三尺度重叠证据重排"
+    },
+    {
+      "id": "r_frames_overlap",
+      "action": "infer",
+      "config": "world_full",
+      "source": "r_frames",
+      "profile": "combo_multi_overlap",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "90k 加密加裁剪再微调 回到整图并恢复有监督的训练图，三尺度重叠证据重排"
+    }
+  ],
+  "final": true
+}

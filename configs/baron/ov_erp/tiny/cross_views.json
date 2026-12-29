@@ -1,0 +1,48 @@
+{
+  "model": "bbb29eb61a6f417e8e7f24f58026704d4d1715247ddcf81ce39ecc61f53ec07e",
+  "sector": "7081cf2ec529a08fefdb3835d26201ec0a684cf5e74706cc9a8a9a67a1485e54",
+  "panels": {
+    "main": {
+      "jobs": [
+        "v_focus_band_joint",
+        "n90",
+        "y_focus_band_joint"
+      ],
+      "methods": [
+        "union",
+        "support",
+        "anchor",
+        "scale",
+        "scale_box",
+        "novel_scale",
+        "novel_box",
+        "base_score",
+        "base_size",
+        "base_cross",
+        "base_full",
+        "base_box",
+        "base_novel",
+        "novel_context",
+        "base_context"
+      ]
+    },
+    "transfer": {
+      "jobs": [
+        "v_focus_resfull_pair",
+        "v_frames_band_joint",
+        "r_keep_scene",
+        "y_frames_band_joint",
+        "y_keep_band_joint"
+      ],
+      "methods": [
+        "union",
+        "scale_box",
+        "novel_box",
+        "base_box",
+        "base_novel",
+        "novel_context",
+        "base_context"
+      ]
+    }
+  }
+}

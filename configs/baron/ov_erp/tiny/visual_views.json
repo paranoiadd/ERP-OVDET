@@ -1,0 +1,158 @@
+{
+  "model": "9182d780d21866506b019a4a5e390567bdc5f77cd795ac81d3e572d67cd2fd99",
+  "inputs": {
+    "v_focus_band_joint": [
+      "v_focus_band_joint"
+    ],
+    "cpu_p_band_sector": [
+      "v_focus_band_joint"
+    ],
+    "v_focus_resfull_pair": [
+      "v_focus_resfull_pair"
+    ],
+    "cpu_p_full_sector": [
+      "v_focus_resfull_pair"
+    ],
+    "v_frames_band_joint": [
+      "v_frames_band_joint"
+    ],
+    "v_base_band_joint": [
+      "v_base_band_joint"
+    ],
+    "n90": [
+      "n90"
+    ],
+    "y_focus_band_joint": [
+      "y_focus_band_joint"
+    ],
+    "cpu_p_focus_budget": [
+      "y_focus_band_joint"
+    ],
+    "y_frames_band_joint": [
+      "y_frames_band_joint"
+    ],
+    "cpu_p_frames_budget": [
+      "y_frames_band_joint"
+    ],
+    "x_teacher": [
+      "x_teacher"
+    ],
+    "dual_v_focus_band_joint_anchor": [
+      "v_focus_band_joint",
+      "x_teacher"
+    ],
+    "ax_v_focus_band_joint_vote_guard": [
+      "v_focus_band_joint",
+      "x_teacher"
+    ],
+    "ax_v_focus_resfull_pair_vote_sector": [
+      "v_focus_resfull_pair",
+      "x_teacher"
+    ],
+    "ax_v_focus_resfull_pair_vote_guard": [
+      "v_focus_resfull_pair",
+      "x_teacher"
+    ],
+    "ax_v_frames_band_joint_vote_sector": [
+      "v_frames_band_joint",
+      "x_teacher"
+    ],
+    "ad_v_focus_band_joint_protected": [
+      "ad_v_focus_band_joint_protected"
+    ],
+    "ad_v_focus_resfull_pair_protected": [
+      "ad_v_focus_resfull_pair_protected"
+    ],
+    "ad_y_focus_band_joint_protected": [
+      "ad_y_focus_band_joint_protected"
+    ],
+    "ad_y_frames_band_joint_protected": [
+      "ad_y_frames_band_joint_protected"
+    ],
+    "ax_y_focus_band_joint_vote_sector": [
+      "y_focus_band_joint",
+      "x_teacher"
+    ],
+    "ax_y_frames_band_joint_vote_sector": [
+      "y_frames_band_joint",
+      "x_teacher"
+    ],
+    "ax_y_focus_band_joint_vote_scaled": [
+      "y_focus_band_joint",
+      "x_teacher"
+    ]
+  },
+  "panels": {
+    "main": {
+      "jobs": [
+        "v_focus_band_joint",
+        "cpu_p_band_sector",
+        "v_focus_resfull_pair",
+        "cpu_p_full_sector"
+      ],
+      "methods": [
+        "original",
+        "tangent",
+        "base",
+        "base50",
+        "proxy",
+        "proxy50",
+        "channels",
+        "joint",
+        "joint50",
+        "shuffle"
+      ]
+    },
+    "transfer": {
+      "jobs": [
+        "v_frames_band_joint",
+        "v_base_band_joint",
+        "n90",
+        "y_focus_band_joint",
+        "cpu_p_focus_budget",
+        "y_frames_band_joint",
+        "cpu_p_frames_budget",
+        "ad_v_focus_band_joint_protected",
+        "ad_v_focus_resfull_pair_protected",
+        "ad_y_focus_band_joint_protected",
+        "ad_y_frames_band_joint_protected"
+      ],
+      "methods": [
+        "original",
+        "tangent",
+        "base",
+        "base50",
+        "proxy",
+        "proxy50",
+        "joint",
+        "joint50",
+        "shuffle"
+      ]
+    },
+    "dual": {
+      "jobs": [
+        "x_teacher",
+        "dual_v_focus_band_joint_anchor",
+        "ax_v_focus_band_joint_vote_guard",
+        "ax_v_focus_resfull_pair_vote_sector",
+        "ax_v_focus_resfull_pair_vote_guard",
+        "ax_v_frames_band_joint_vote_sector",
+        "ax_y_focus_band_joint_vote_sector",
+        "ax_y_frames_band_joint_vote_sector",
+        "ax_y_focus_band_joint_vote_scaled"
+      ],
+      "methods": [
+        "original",
+        "tangent",
+        "base",
+        "base50",
+        "proxy",
+        "proxy50",
+        "channels",
+        "joint",
+        "joint50",
+        "shuffle"
+      ]
+    }
+  }
+}

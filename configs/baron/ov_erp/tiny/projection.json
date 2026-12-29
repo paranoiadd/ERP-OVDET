@@ -1,0 +1,60 @@
+{
+  "queue": [
+    {
+      "id": "e_mid2",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_mid2",
+      "minutes": 26,
+      "steps": 0,
+      "seed": 3407,
+      "description": "中等分辨率采用 2 倍整图，最高分辨率保持 3 倍"
+    },
+    {
+      "id": "p_flat",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_proj_flat",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "等角度五窗，单窗 1024×704"
+    },
+    {
+      "id": "p_cylinder",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_proj_cylinder",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "柱面五窗，单窗 1024×704"
+    },
+    {
+      "id": "p_footprint",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_proj_footprint",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "与透视相同球面覆盖的等经度五窗，单窗 1024×704"
+    },
+    {
+      "id": "p_perspective",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "combo_proj_perspective",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3407,
+      "description": "透视切平面五窗，单窗 1024×704"
+    }
+  ],
+  "final": true
+}

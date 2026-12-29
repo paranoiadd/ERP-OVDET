@@ -1,0 +1,1190 @@
+{
+  "jobs": {
+    "ray_student_sphere": {
+      "name": "rt_student",
+      "source": "ad_y_frames_band_joint_protected",
+      "method": "sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_student_own_sphere": {
+      "name": "rt_student",
+      "source": "ad_y_frames_band_joint_protected",
+      "method": "own_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_student_flat": {
+      "name": "rt_student",
+      "source": "ad_y_frames_band_joint_protected",
+      "method": "flat",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_student_bands_sphere": {
+      "name": "rt_student",
+      "source": "ad_y_frames_band_joint_protected",
+      "method": "bands_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ag_student": {
+      "name": "rt_student",
+      "source": "ad_y_frames_band_joint_protected",
+      "method": "projected",
+      "panel": "main",
+      "study": "geometry"
+    },
+    "ag_student_bands": {
+      "name": "rt_student",
+      "source": "ad_y_frames_band_joint_protected",
+      "method": "bands",
+      "panel": "main",
+      "study": "geometry"
+    },
+    "ray_dual_sphere": {
+      "name": "rt_dual",
+      "source": "ax_y_frames_band_joint_vote_sector",
+      "method": "sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_dual_own_sphere": {
+      "name": "rt_dual",
+      "source": "ax_y_frames_band_joint_vote_sector",
+      "method": "own_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_dual_flat": {
+      "name": "rt_dual",
+      "source": "ax_y_frames_band_joint_vote_sector",
+      "method": "flat",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_dual_bands_sphere": {
+      "name": "rt_dual",
+      "source": "ax_y_frames_band_joint_vote_sector",
+      "method": "bands_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ag_dual": {
+      "name": "rt_dual",
+      "source": "ax_y_frames_band_joint_vote_sector",
+      "method": "projected",
+      "panel": "main",
+      "study": "geometry"
+    },
+    "ag_dual_bands": {
+      "name": "rt_dual",
+      "source": "ax_y_frames_band_joint_vote_sector",
+      "method": "bands",
+      "panel": "main",
+      "study": "geometry"
+    },
+    "ray_focus_sphere": {
+      "name": "rt_focus",
+      "source": "ad_y_focus_band_joint_protected",
+      "method": "sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_focus_own_sphere": {
+      "name": "rt_focus",
+      "source": "ad_y_focus_band_joint_protected",
+      "method": "own_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_focus_flat": {
+      "name": "rt_focus",
+      "source": "ad_y_focus_band_joint_protected",
+      "method": "flat",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_focus_bands_sphere": {
+      "name": "rt_focus",
+      "source": "ad_y_focus_band_joint_protected",
+      "method": "bands_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ag_focus": {
+      "name": "rt_focus",
+      "source": "ad_y_focus_band_joint_protected",
+      "method": "projected",
+      "panel": "main",
+      "study": "geometry"
+    },
+    "ag_focus_bands": {
+      "name": "rt_focus",
+      "source": "ad_y_focus_band_joint_protected",
+      "method": "bands",
+      "panel": "main",
+      "study": "geometry"
+    },
+    "ray_clip_dual_sphere": {
+      "name": "rt_clip_dual",
+      "source": "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "method": "sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_clip_dual_own_sphere": {
+      "name": "rt_clip_dual",
+      "source": "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "method": "own_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_clip_dual_flat": {
+      "name": "rt_clip_dual",
+      "source": "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "method": "flat",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_clip_dual_bands_sphere": {
+      "name": "rt_clip_dual",
+      "source": "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "method": "bands_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ag_clip_dual": {
+      "name": "rt_clip_dual",
+      "source": "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "method": "projected",
+      "panel": "main",
+      "study": "geometry"
+    },
+    "ag_clip_dual_bands": {
+      "name": "rt_clip_dual",
+      "source": "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "method": "bands",
+      "panel": "main",
+      "study": "geometry"
+    },
+    "ray_teacher_sphere": {
+      "name": "rt_teacher",
+      "source": "x_teacher",
+      "method": "sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_teacher_own_sphere": {
+      "name": "rt_teacher",
+      "source": "x_teacher",
+      "method": "own_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_teacher_flat": {
+      "name": "rt_teacher",
+      "source": "x_teacher",
+      "method": "flat",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_teacher_bands_sphere": {
+      "name": "rt_teacher",
+      "source": "x_teacher",
+      "method": "bands_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_clip_student_sphere": {
+      "name": "rt_clip_student",
+      "source": "vq_ad_y_frames_band_joint_protected_tangent",
+      "method": "sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_clip_student_own_sphere": {
+      "name": "rt_clip_student",
+      "source": "vq_ad_y_frames_band_joint_protected_tangent",
+      "method": "own_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_clip_student_flat": {
+      "name": "rt_clip_student",
+      "source": "vq_ad_y_frames_band_joint_protected_tangent",
+      "method": "flat",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ray_clip_student_bands_sphere": {
+      "name": "rt_clip_student",
+      "source": "vq_ad_y_frames_band_joint_protected_tangent",
+      "method": "bands_sphere",
+      "panel": "main",
+      "study": "ray"
+    },
+    "ag_clip_student": {
+      "name": "rt_clip_student",
+      "source": "vq_ad_y_frames_band_joint_protected_tangent",
+      "method": "projected",
+      "panel": "main",
+      "study": "geometry"
+    },
+    "ag_clip_student_bands": {
+      "name": "rt_clip_student",
+      "source": "vq_ad_y_frames_band_joint_protected_tangent",
+      "method": "bands",
+      "panel": "main",
+      "study": "geometry"
+    },
+    "ray_baseline_sphere": {
+      "name": "rt_baseline",
+      "source": "n90",
+      "method": "sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_baseline_own_sphere": {
+      "name": "rt_baseline",
+      "source": "n90",
+      "method": "own_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_baseline_bands_sphere": {
+      "name": "rt_baseline",
+      "source": "n90",
+      "method": "bands_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ag_baseline": {
+      "name": "rt_baseline",
+      "source": "n90",
+      "method": "projected",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ag_baseline_bands": {
+      "name": "rt_baseline",
+      "source": "n90",
+      "method": "bands",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ray_student_full_sphere": {
+      "name": "rt_student_full",
+      "source": "ad_v_focus_resfull_pair_protected",
+      "method": "sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_student_full_own_sphere": {
+      "name": "rt_student_full",
+      "source": "ad_v_focus_resfull_pair_protected",
+      "method": "own_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_student_full_bands_sphere": {
+      "name": "rt_student_full",
+      "source": "ad_v_focus_resfull_pair_protected",
+      "method": "bands_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ag_student_full": {
+      "name": "rt_student_full",
+      "source": "ad_v_focus_resfull_pair_protected",
+      "method": "projected",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ag_student_full_bands": {
+      "name": "rt_student_full",
+      "source": "ad_v_focus_resfull_pair_protected",
+      "method": "bands",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ray_dual_full_sphere": {
+      "name": "rt_dual_full",
+      "source": "ax_v_focus_resfull_pair_vote_sector",
+      "method": "sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_dual_full_own_sphere": {
+      "name": "rt_dual_full",
+      "source": "ax_v_focus_resfull_pair_vote_sector",
+      "method": "own_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_dual_full_bands_sphere": {
+      "name": "rt_dual_full",
+      "source": "ax_v_focus_resfull_pair_vote_sector",
+      "method": "bands_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ag_dual_full": {
+      "name": "rt_dual_full",
+      "source": "ax_v_focus_resfull_pair_vote_sector",
+      "method": "projected",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ag_dual_full_bands": {
+      "name": "rt_dual_full",
+      "source": "ax_v_focus_resfull_pair_vote_sector",
+      "method": "bands",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ray_dual_focus_sphere": {
+      "name": "rt_dual_focus",
+      "source": "ax_y_focus_band_joint_vote_scaled",
+      "method": "sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_dual_focus_own_sphere": {
+      "name": "rt_dual_focus",
+      "source": "ax_y_focus_band_joint_vote_scaled",
+      "method": "own_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_dual_focus_bands_sphere": {
+      "name": "rt_dual_focus",
+      "source": "ax_y_focus_band_joint_vote_scaled",
+      "method": "bands_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ag_dual_focus": {
+      "name": "rt_dual_focus",
+      "source": "ax_y_focus_band_joint_vote_scaled",
+      "method": "projected",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ag_dual_focus_bands": {
+      "name": "rt_dual_focus",
+      "source": "ax_y_focus_band_joint_vote_scaled",
+      "method": "bands",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ray_clip_dual_full_sphere": {
+      "name": "rt_clip_dual_full",
+      "source": "vq_ax_v_focus_resfull_pair_vote_sector_tangent",
+      "method": "sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_clip_dual_full_own_sphere": {
+      "name": "rt_clip_dual_full",
+      "source": "vq_ax_v_focus_resfull_pair_vote_sector_tangent",
+      "method": "own_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_clip_dual_full_bands_sphere": {
+      "name": "rt_clip_dual_full",
+      "source": "vq_ax_v_focus_resfull_pair_vote_sector_tangent",
+      "method": "bands_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ag_clip_dual_full": {
+      "name": "rt_clip_dual_full",
+      "source": "vq_ax_v_focus_resfull_pair_vote_sector_tangent",
+      "method": "projected",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ag_clip_dual_full_bands": {
+      "name": "rt_clip_dual_full",
+      "source": "vq_ax_v_focus_resfull_pair_vote_sector_tangent",
+      "method": "bands",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ray_clip_focus_sphere": {
+      "name": "rt_clip_focus",
+      "source": "vq_ad_y_focus_band_joint_protected_tangent",
+      "method": "sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_clip_focus_own_sphere": {
+      "name": "rt_clip_focus",
+      "source": "vq_ad_y_focus_band_joint_protected_tangent",
+      "method": "own_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ray_clip_focus_bands_sphere": {
+      "name": "rt_clip_focus",
+      "source": "vq_ad_y_focus_band_joint_protected_tangent",
+      "method": "bands_sphere",
+      "panel": "transfer",
+      "study": "ray"
+    },
+    "ag_clip_focus": {
+      "name": "rt_clip_focus",
+      "source": "vq_ad_y_focus_band_joint_protected_tangent",
+      "method": "projected",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ag_clip_focus_bands": {
+      "name": "rt_clip_focus",
+      "source": "vq_ad_y_focus_band_joint_protected_tangent",
+      "method": "bands",
+      "panel": "transfer",
+      "study": "geometry"
+    },
+    "ray_student_3408_sphere": {
+      "name": "rt_student_3408",
+      "source": "ad_y_frames_band_joint_3408_protected",
+      "method": "sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ray_student_3408_own_sphere": {
+      "name": "rt_student_3408",
+      "source": "ad_y_frames_band_joint_3408_protected",
+      "method": "own_sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ag_student_3408": {
+      "name": "rt_student_3408",
+      "source": "ad_y_frames_band_joint_3408_protected",
+      "method": "projected",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ag_student_3408_bands": {
+      "name": "rt_student_3408",
+      "source": "ad_y_frames_band_joint_3408_protected",
+      "method": "bands",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ray_student_3409_sphere": {
+      "name": "rt_student_3409",
+      "source": "ad_y_frames_band_joint_3409_protected",
+      "method": "sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ray_student_3409_own_sphere": {
+      "name": "rt_student_3409",
+      "source": "ad_y_frames_band_joint_3409_protected",
+      "method": "own_sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ag_student_3409": {
+      "name": "rt_student_3409",
+      "source": "ad_y_frames_band_joint_3409_protected",
+      "method": "projected",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ag_student_3409_bands": {
+      "name": "rt_student_3409",
+      "source": "ad_y_frames_band_joint_3409_protected",
+      "method": "bands",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ray_keep_sphere": {
+      "name": "rt_keep",
+      "source": "ad_y_keep_band_joint_protected",
+      "method": "sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ray_keep_own_sphere": {
+      "name": "rt_keep",
+      "source": "ad_y_keep_band_joint_protected",
+      "method": "own_sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ag_keep": {
+      "name": "rt_keep",
+      "source": "ad_y_keep_band_joint_protected",
+      "method": "projected",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ag_keep_bands": {
+      "name": "rt_keep",
+      "source": "ad_y_keep_band_joint_protected",
+      "method": "bands",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ray_keep_3408_sphere": {
+      "name": "rt_keep_3408",
+      "source": "ad_y_keep_band_joint_3408_protected",
+      "method": "sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ray_keep_3408_own_sphere": {
+      "name": "rt_keep_3408",
+      "source": "ad_y_keep_band_joint_3408_protected",
+      "method": "own_sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ag_keep_3408": {
+      "name": "rt_keep_3408",
+      "source": "ad_y_keep_band_joint_3408_protected",
+      "method": "projected",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ag_keep_3408_bands": {
+      "name": "rt_keep_3408",
+      "source": "ad_y_keep_band_joint_3408_protected",
+      "method": "bands",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ray_keep_3409_sphere": {
+      "name": "rt_keep_3409",
+      "source": "ad_y_keep_band_joint_3409_protected",
+      "method": "sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ray_keep_3409_own_sphere": {
+      "name": "rt_keep_3409",
+      "source": "ad_y_keep_band_joint_3409_protected",
+      "method": "own_sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ag_keep_3409": {
+      "name": "rt_keep_3409",
+      "source": "ad_y_keep_band_joint_3409_protected",
+      "method": "projected",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ag_keep_3409_bands": {
+      "name": "rt_keep_3409",
+      "source": "ad_y_keep_band_joint_3409_protected",
+      "method": "bands",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ray_whole_sphere": {
+      "name": "rt_whole",
+      "source": "ad_y_whole_band_joint_protected",
+      "method": "sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ray_whole_own_sphere": {
+      "name": "rt_whole",
+      "source": "ad_y_whole_band_joint_protected",
+      "method": "own_sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ag_whole": {
+      "name": "rt_whole",
+      "source": "ad_y_whole_band_joint_protected",
+      "method": "projected",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ag_whole_bands": {
+      "name": "rt_whole",
+      "source": "ad_y_whole_band_joint_protected",
+      "method": "bands",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ray_whole_3408_sphere": {
+      "name": "rt_whole_3408",
+      "source": "ad_y_whole_band_joint_3408_protected",
+      "method": "sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ray_whole_3408_own_sphere": {
+      "name": "rt_whole_3408",
+      "source": "ad_y_whole_band_joint_3408_protected",
+      "method": "own_sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ag_whole_3408": {
+      "name": "rt_whole_3408",
+      "source": "ad_y_whole_band_joint_3408_protected",
+      "method": "projected",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ag_whole_3408_bands": {
+      "name": "rt_whole_3408",
+      "source": "ad_y_whole_band_joint_3408_protected",
+      "method": "bands",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ray_whole_3409_sphere": {
+      "name": "rt_whole_3409",
+      "source": "ad_y_whole_band_joint_3409_protected",
+      "method": "sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ray_whole_3409_own_sphere": {
+      "name": "rt_whole_3409",
+      "source": "ad_y_whole_band_joint_3409_protected",
+      "method": "own_sphere",
+      "panel": "seeds",
+      "study": "ray"
+    },
+    "ag_whole_3409": {
+      "name": "rt_whole_3409",
+      "source": "ad_y_whole_band_joint_3409_protected",
+      "method": "projected",
+      "panel": "seeds",
+      "study": "geometry"
+    },
+    "ag_whole_3409_bands": {
+      "name": "rt_whole_3409",
+      "source": "ad_y_whole_band_joint_3409_protected",
+      "method": "bands",
+      "panel": "seeds",
+      "study": "geometry"
+    }
+  },
+  "comparisons": {
+    "ray_student_sphere": [
+      "ad_y_frames_band_joint_protected",
+      "st_student_joint",
+      "ray_student_flat",
+      "ray_focus_sphere",
+      "n90"
+    ],
+    "ray_student_own_sphere": [
+      "ad_y_frames_band_joint_protected",
+      "st_student_joint",
+      "ray_student_sphere",
+      "ray_focus_own_sphere",
+      "n90"
+    ],
+    "ray_student_flat": [
+      "ad_y_frames_band_joint_protected",
+      "st_student_joint"
+    ],
+    "ray_student_bands_sphere": [
+      "ad_y_frames_band_joint_protected",
+      "ray_student_sphere"
+    ],
+    "ag_student": [
+      "ad_y_frames_band_joint_protected",
+      "st_student_joint",
+      "ray_student_sphere",
+      "ray_student_own_sphere",
+      "ag_focus",
+      "n90"
+    ],
+    "ag_student_bands": [
+      "ad_y_frames_band_joint_protected",
+      "ag_student",
+      "ray_student_bands_sphere"
+    ],
+    "ray_dual_sphere": [
+      "ax_y_frames_band_joint_vote_sector",
+      "st_dual_joint",
+      "ray_dual_flat",
+      "ray_student_sphere",
+      "ray_dual_focus_sphere",
+      "ray_dual_full_sphere",
+      "n90",
+      "ray_teacher_sphere"
+    ],
+    "ray_dual_own_sphere": [
+      "ax_y_frames_band_joint_vote_sector",
+      "st_dual_joint",
+      "ray_dual_sphere",
+      "ray_student_own_sphere",
+      "ray_dual_focus_own_sphere",
+      "ray_dual_full_own_sphere",
+      "n90",
+      "ray_teacher_sphere"
+    ],
+    "ray_dual_flat": [
+      "ax_y_frames_band_joint_vote_sector",
+      "st_dual_joint"
+    ],
+    "ray_dual_bands_sphere": [
+      "ax_y_frames_band_joint_vote_sector",
+      "ray_dual_sphere"
+    ],
+    "ag_dual": [
+      "ax_y_frames_band_joint_vote_sector",
+      "st_dual_joint",
+      "ray_dual_sphere",
+      "ray_dual_own_sphere",
+      "ag_student",
+      "ag_dual_focus",
+      "ag_dual_full",
+      "n90",
+      "ray_teacher_sphere"
+    ],
+    "ag_dual_bands": [
+      "ax_y_frames_band_joint_vote_sector",
+      "ag_dual",
+      "ray_dual_bands_sphere"
+    ],
+    "ray_focus_sphere": [
+      "ad_y_focus_band_joint_protected",
+      "st_focus_joint",
+      "ray_focus_flat",
+      "n90"
+    ],
+    "ray_focus_own_sphere": [
+      "ad_y_focus_band_joint_protected",
+      "st_focus_joint",
+      "ray_focus_sphere",
+      "n90"
+    ],
+    "ray_focus_flat": [
+      "ad_y_focus_band_joint_protected",
+      "st_focus_joint"
+    ],
+    "ray_focus_bands_sphere": [
+      "ad_y_focus_band_joint_protected",
+      "ray_focus_sphere"
+    ],
+    "ag_focus": [
+      "ad_y_focus_band_joint_protected",
+      "st_focus_joint",
+      "ray_focus_sphere",
+      "ray_focus_own_sphere",
+      "n90"
+    ],
+    "ag_focus_bands": [
+      "ad_y_focus_band_joint_protected",
+      "ag_focus",
+      "ray_focus_bands_sphere"
+    ],
+    "ray_clip_dual_sphere": [
+      "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "st_clip_dual_joint",
+      "ray_clip_dual_flat",
+      "ray_dual_sphere",
+      "ray_clip_student_sphere",
+      "ray_clip_dual_full_sphere",
+      "n90",
+      "ray_teacher_sphere"
+    ],
+    "ray_clip_dual_own_sphere": [
+      "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "st_clip_dual_joint",
+      "ray_clip_dual_sphere",
+      "ray_dual_own_sphere",
+      "ray_clip_student_own_sphere",
+      "ray_clip_dual_full_own_sphere",
+      "n90",
+      "ray_teacher_sphere"
+    ],
+    "ray_clip_dual_flat": [
+      "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "st_clip_dual_joint"
+    ],
+    "ray_clip_dual_bands_sphere": [
+      "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "ray_clip_dual_sphere"
+    ],
+    "ag_clip_dual": [
+      "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "st_clip_dual_joint",
+      "ray_clip_dual_sphere",
+      "ray_clip_dual_own_sphere",
+      "ag_dual",
+      "ag_clip_student",
+      "ag_clip_dual_full",
+      "n90",
+      "ray_teacher_sphere"
+    ],
+    "ag_clip_dual_bands": [
+      "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "ag_clip_dual",
+      "ray_clip_dual_bands_sphere"
+    ],
+    "ray_teacher_sphere": [
+      "x_teacher",
+      "st_teacher_joint",
+      "ray_teacher_flat"
+    ],
+    "ray_teacher_own_sphere": [
+      "x_teacher",
+      "st_teacher_joint",
+      "ray_teacher_sphere"
+    ],
+    "ray_teacher_flat": [
+      "x_teacher",
+      "st_teacher_joint"
+    ],
+    "ray_teacher_bands_sphere": [
+      "x_teacher",
+      "ray_teacher_sphere"
+    ],
+    "ray_clip_student_sphere": [
+      "vq_ad_y_frames_band_joint_protected_tangent",
+      "st_clip_student_joint",
+      "ray_clip_student_flat",
+      "ray_student_sphere",
+      "n90"
+    ],
+    "ray_clip_student_own_sphere": [
+      "vq_ad_y_frames_band_joint_protected_tangent",
+      "st_clip_student_joint",
+      "ray_clip_student_sphere",
+      "ray_student_own_sphere",
+      "n90"
+    ],
+    "ray_clip_student_flat": [
+      "vq_ad_y_frames_band_joint_protected_tangent",
+      "st_clip_student_joint"
+    ],
+    "ray_clip_student_bands_sphere": [
+      "vq_ad_y_frames_band_joint_protected_tangent",
+      "ray_clip_student_sphere"
+    ],
+    "ag_clip_student": [
+      "vq_ad_y_frames_band_joint_protected_tangent",
+      "st_clip_student_joint",
+      "ray_clip_student_sphere",
+      "ray_clip_student_own_sphere",
+      "ag_student",
+      "n90"
+    ],
+    "ag_clip_student_bands": [
+      "vq_ad_y_frames_band_joint_protected_tangent",
+      "ag_clip_student",
+      "ray_clip_student_bands_sphere"
+    ],
+    "ray_baseline_sphere": [
+      "n90",
+      "st_baseline_joint"
+    ],
+    "ray_baseline_own_sphere": [
+      "n90",
+      "st_baseline_joint",
+      "ray_baseline_sphere"
+    ],
+    "ray_baseline_bands_sphere": [
+      "n90",
+      "ray_baseline_sphere"
+    ],
+    "ag_baseline": [
+      "n90",
+      "st_baseline_joint",
+      "ray_baseline_sphere",
+      "ray_baseline_own_sphere"
+    ],
+    "ag_baseline_bands": [
+      "n90",
+      "ag_baseline",
+      "ray_baseline_bands_sphere"
+    ],
+    "ray_student_full_sphere": [
+      "ad_v_focus_resfull_pair_protected",
+      "st_student_full_joint"
+    ],
+    "ray_student_full_own_sphere": [
+      "ad_v_focus_resfull_pair_protected",
+      "st_student_full_joint",
+      "ray_student_full_sphere"
+    ],
+    "ray_student_full_bands_sphere": [
+      "ad_v_focus_resfull_pair_protected",
+      "ray_student_full_sphere"
+    ],
+    "ag_student_full": [
+      "ad_v_focus_resfull_pair_protected",
+      "st_student_full_joint",
+      "ray_student_full_sphere",
+      "ray_student_full_own_sphere"
+    ],
+    "ag_student_full_bands": [
+      "ad_v_focus_resfull_pair_protected",
+      "ag_student_full",
+      "ray_student_full_bands_sphere"
+    ],
+    "ray_dual_full_sphere": [
+      "ax_v_focus_resfull_pair_vote_sector",
+      "st_dual_full_joint"
+    ],
+    "ray_dual_full_own_sphere": [
+      "ax_v_focus_resfull_pair_vote_sector",
+      "st_dual_full_joint",
+      "ray_dual_full_sphere"
+    ],
+    "ray_dual_full_bands_sphere": [
+      "ax_v_focus_resfull_pair_vote_sector",
+      "ray_dual_full_sphere"
+    ],
+    "ag_dual_full": [
+      "ax_v_focus_resfull_pair_vote_sector",
+      "st_dual_full_joint",
+      "ray_dual_full_sphere",
+      "ray_dual_full_own_sphere"
+    ],
+    "ag_dual_full_bands": [
+      "ax_v_focus_resfull_pair_vote_sector",
+      "ag_dual_full",
+      "ray_dual_full_bands_sphere"
+    ],
+    "ray_dual_focus_sphere": [
+      "ax_y_focus_band_joint_vote_scaled",
+      "st_dual_focus_joint"
+    ],
+    "ray_dual_focus_own_sphere": [
+      "ax_y_focus_band_joint_vote_scaled",
+      "st_dual_focus_joint",
+      "ray_dual_focus_sphere"
+    ],
+    "ray_dual_focus_bands_sphere": [
+      "ax_y_focus_band_joint_vote_scaled",
+      "ray_dual_focus_sphere"
+    ],
+    "ag_dual_focus": [
+      "ax_y_focus_band_joint_vote_scaled",
+      "st_dual_focus_joint",
+      "ray_dual_focus_sphere",
+      "ray_dual_focus_own_sphere"
+    ],
+    "ag_dual_focus_bands": [
+      "ax_y_focus_band_joint_vote_scaled",
+      "ag_dual_focus",
+      "ray_dual_focus_bands_sphere"
+    ],
+    "ray_clip_dual_full_sphere": [
+      "vq_ax_v_focus_resfull_pair_vote_sector_tangent",
+      "st_clip_dual_full_joint"
+    ],
+    "ray_clip_dual_full_own_sphere": [
+      "vq_ax_v_focus_resfull_pair_vote_sector_tangent",
+      "st_clip_dual_full_joint",
+      "ray_clip_dual_full_sphere"
+    ],
+    "ray_clip_dual_full_bands_sphere": [
+      "vq_ax_v_focus_resfull_pair_vote_sector_tangent",
+      "ray_clip_dual_full_sphere"
+    ],
+    "ag_clip_dual_full": [
+      "vq_ax_v_focus_resfull_pair_vote_sector_tangent",
+      "st_clip_dual_full_joint",
+      "ray_clip_dual_full_sphere",
+      "ray_clip_dual_full_own_sphere"
+    ],
+    "ag_clip_dual_full_bands": [
+      "vq_ax_v_focus_resfull_pair_vote_sector_tangent",
+      "ag_clip_dual_full",
+      "ray_clip_dual_full_bands_sphere"
+    ],
+    "ray_clip_focus_sphere": [
+      "vq_ad_y_focus_band_joint_protected_tangent",
+      "st_clip_focus_joint"
+    ],
+    "ray_clip_focus_own_sphere": [
+      "vq_ad_y_focus_band_joint_protected_tangent",
+      "st_clip_focus_joint",
+      "ray_clip_focus_sphere"
+    ],
+    "ray_clip_focus_bands_sphere": [
+      "vq_ad_y_focus_band_joint_protected_tangent",
+      "ray_clip_focus_sphere"
+    ],
+    "ag_clip_focus": [
+      "vq_ad_y_focus_band_joint_protected_tangent",
+      "st_clip_focus_joint",
+      "ray_clip_focus_sphere",
+      "ray_clip_focus_own_sphere"
+    ],
+    "ag_clip_focus_bands": [
+      "vq_ad_y_focus_band_joint_protected_tangent",
+      "ag_clip_focus",
+      "ray_clip_focus_bands_sphere"
+    ],
+    "ray_student_3408_sphere": [
+      "ad_y_frames_band_joint_3408_protected",
+      "st_student_3408_joint"
+    ],
+    "ray_student_3408_own_sphere": [
+      "ad_y_frames_band_joint_3408_protected",
+      "st_student_3408_joint",
+      "ray_student_3408_sphere"
+    ],
+    "ag_student_3408": [
+      "ad_y_frames_band_joint_3408_protected",
+      "st_student_3408_joint",
+      "ray_student_3408_sphere",
+      "ray_student_3408_own_sphere"
+    ],
+    "ag_student_3408_bands": [
+      "ad_y_frames_band_joint_3408_protected",
+      "ag_student_3408",
+      "ray_student_3408_sphere"
+    ],
+    "ray_student_3409_sphere": [
+      "ad_y_frames_band_joint_3409_protected",
+      "st_student_3409_joint"
+    ],
+    "ray_student_3409_own_sphere": [
+      "ad_y_frames_band_joint_3409_protected",
+      "st_student_3409_joint",
+      "ray_student_3409_sphere"
+    ],
+    "ag_student_3409": [
+      "ad_y_frames_band_joint_3409_protected",
+      "st_student_3409_joint",
+      "ray_student_3409_sphere",
+      "ray_student_3409_own_sphere"
+    ],
+    "ag_student_3409_bands": [
+      "ad_y_frames_band_joint_3409_protected",
+      "ag_student_3409",
+      "ray_student_3409_sphere"
+    ],
+    "ray_keep_sphere": [
+      "ad_y_keep_band_joint_protected",
+      "st_keep_joint"
+    ],
+    "ray_keep_own_sphere": [
+      "ad_y_keep_band_joint_protected",
+      "st_keep_joint",
+      "ray_keep_sphere"
+    ],
+    "ag_keep": [
+      "ad_y_keep_band_joint_protected",
+      "st_keep_joint",
+      "ray_keep_sphere",
+      "ray_keep_own_sphere"
+    ],
+    "ag_keep_bands": [
+      "ad_y_keep_band_joint_protected",
+      "ag_keep",
+      "ray_keep_sphere"
+    ],
+    "ray_keep_3408_sphere": [
+      "ad_y_keep_band_joint_3408_protected",
+      "st_keep_3408_joint"
+    ],
+    "ray_keep_3408_own_sphere": [
+      "ad_y_keep_band_joint_3408_protected",
+      "st_keep_3408_joint",
+      "ray_keep_3408_sphere"
+    ],
+    "ag_keep_3408": [
+      "ad_y_keep_band_joint_3408_protected",
+      "st_keep_3408_joint",
+      "ray_keep_3408_sphere",
+      "ray_keep_3408_own_sphere"
+    ],
+    "ag_keep_3408_bands": [
+      "ad_y_keep_band_joint_3408_protected",
+      "ag_keep_3408",
+      "ray_keep_3408_sphere"
+    ],
+    "ray_keep_3409_sphere": [
+      "ad_y_keep_band_joint_3409_protected",
+      "st_keep_3409_joint"
+    ],
+    "ray_keep_3409_own_sphere": [
+      "ad_y_keep_band_joint_3409_protected",
+      "st_keep_3409_joint",
+      "ray_keep_3409_sphere"
+    ],
+    "ag_keep_3409": [
+      "ad_y_keep_band_joint_3409_protected",
+      "st_keep_3409_joint",
+      "ray_keep_3409_sphere",
+      "ray_keep_3409_own_sphere"
+    ],
+    "ag_keep_3409_bands": [
+      "ad_y_keep_band_joint_3409_protected",
+      "ag_keep_3409",
+      "ray_keep_3409_sphere"
+    ],
+    "ray_whole_sphere": [
+      "ad_y_whole_band_joint_protected",
+      "st_whole_joint"
+    ],
+    "ray_whole_own_sphere": [
+      "ad_y_whole_band_joint_protected",
+      "st_whole_joint",
+      "ray_whole_sphere"
+    ],
+    "ag_whole": [
+      "ad_y_whole_band_joint_protected",
+      "st_whole_joint",
+      "ray_whole_sphere",
+      "ray_whole_own_sphere"
+    ],
+    "ag_whole_bands": [
+      "ad_y_whole_band_joint_protected",
+      "ag_whole",
+      "ray_whole_sphere"
+    ],
+    "ray_whole_3408_sphere": [
+      "ad_y_whole_band_joint_3408_protected",
+      "st_whole_3408_joint"
+    ],
+    "ray_whole_3408_own_sphere": [
+      "ad_y_whole_band_joint_3408_protected",
+      "st_whole_3408_joint",
+      "ray_whole_3408_sphere"
+    ],
+    "ag_whole_3408": [
+      "ad_y_whole_band_joint_3408_protected",
+      "st_whole_3408_joint",
+      "ray_whole_3408_sphere",
+      "ray_whole_3408_own_sphere"
+    ],
+    "ag_whole_3408_bands": [
+      "ad_y_whole_band_joint_3408_protected",
+      "ag_whole_3408",
+      "ray_whole_3408_sphere"
+    ],
+    "ray_whole_3409_sphere": [
+      "ad_y_whole_band_joint_3409_protected",
+      "st_whole_3409_joint"
+    ],
+    "ray_whole_3409_own_sphere": [
+      "ad_y_whole_band_joint_3409_protected",
+      "st_whole_3409_joint",
+      "ray_whole_3409_sphere"
+    ],
+    "ag_whole_3409": [
+      "ad_y_whole_band_joint_3409_protected",
+      "st_whole_3409_joint",
+      "ray_whole_3409_sphere",
+      "ray_whole_3409_own_sphere"
+    ],
+    "ag_whole_3409_bands": [
+      "ad_y_whole_band_joint_3409_protected",
+      "ag_whole_3409",
+      "ray_whole_3409_sphere"
+    ]
+  }
+}

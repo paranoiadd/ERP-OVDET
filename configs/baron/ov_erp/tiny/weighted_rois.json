@@ -1,0 +1,302 @@
+{
+  "queue": [
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "micro",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "micro_views",
+      "minutes": 105,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅在训练集用 4 倍与 6 倍窄窗口补充小框，重叠同倍率只投一票"
+    },
+    {
+      "id": "t_dense_focus",
+      "action": "train",
+      "config": "dense_focus",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "新教师框与小目标引导窗口"
+    },
+    {
+      "id": "t_micro_focus",
+      "action": "train",
+      "config": "micro_focus",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "跨倍率确认伪框与小框引导，和 t_dense_focus 对照"
+    },
+    {
+      "id": "warm_weight",
+      "action": "smoke",
+      "config": "micro_weight_views_both",
+      "profile": "native",
+      "source": "last",
+      "steps": 32,
+      "minutes": 12,
+      "seed": 3407,
+      "description": "窄窗小框重加权，训练短跑校验分类与定位计数"
+    },
+    {
+      "id": "w_dense_ref_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_focus",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "四窗和裁剪 4k，固定原生加三倍细节"
+    },
+    {
+      "id": "w_micro_ref_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_micro_focus",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗和裁剪 4k，固定原生加三倍细节"
+    },
+    {
+      "id": "w_m_view",
+      "action": "train",
+      "config": "micro_weight_views_both",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "窄窗，尺寸和多视图证据调整两个分支"
+    },
+    {
+      "id": "w_m_view_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "w_m_view",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗，尺寸和多视图证据调整两个分支，固定原生加三倍细节"
+    },
+    {
+      "id": "w_m_mix",
+      "action": "train",
+      "config": "micro_weight_shuffled_both",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "窄窗，同类同尺寸分层内打乱证据"
+    },
+    {
+      "id": "w_m_mix_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "w_m_mix",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗，同类同尺寸分层内打乱证据，固定原生加三倍细节"
+    },
+    {
+      "id": "w_m_size",
+      "action": "train",
+      "config": "micro_weight_size_both",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "窄窗，仅用尺寸证据调整两个分支"
+    },
+    {
+      "id": "w_m_size_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "w_m_size",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗，仅用尺寸证据调整两个分支，固定原生加三倍细节"
+    },
+    {
+      "id": "w_m_cls",
+      "action": "train",
+      "config": "micro_weight_views_cls",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "窄窗，多视图证据只调分类"
+    },
+    {
+      "id": "w_m_cls_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "w_m_cls",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗，多视图证据只调分类，固定原生加三倍细节"
+    },
+    {
+      "id": "w_m_reg",
+      "action": "train",
+      "config": "micro_weight_views_reg",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "窄窗，多视图证据只调回归"
+    },
+    {
+      "id": "w_m_reg_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "w_m_reg",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗，多视图证据只调回归，固定原生加三倍细节"
+    },
+    {
+      "id": "w_d_view",
+      "action": "train",
+      "config": "dense_weight_views_both",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "四窗，尺寸和多视图证据调整两个分支"
+    },
+    {
+      "id": "w_d_view_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "w_d_view",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "四窗，尺寸和多视图证据调整两个分支，固定原生加三倍细节"
+    },
+    {
+      "id": "w_d_mix",
+      "action": "train",
+      "config": "dense_weight_shuffled_both",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "四窗，同类同尺寸分层内打乱证据"
+    },
+    {
+      "id": "w_d_mix_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "w_d_mix",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "四窗，同类同尺寸分层内打乱证据，固定原生加三倍细节"
+    },
+    {
+      "id": "w_m_sphere",
+      "action": "train",
+      "config": "micro_weight_sphere_both",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "窄窗，追加纬度和画幅证据"
+    },
+    {
+      "id": "w_m_sphere_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "w_m_sphere",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗，追加纬度和画幅证据，固定原生加三倍细节"
+    },
+    {
+      "id": "w_m_half",
+      "action": "train",
+      "config": "micro_weight_views50_both",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "窄窗，按单阈值匹配质量调整"
+    },
+    {
+      "id": "w_m_half_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "w_m_half",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "窄窗，按单阈值匹配质量调整，固定原生加三倍细节"
+    },
+    {
+      "id": "w_d_size",
+      "action": "train",
+      "config": "dense_weight_size_both",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "四窗，仅用尺寸证据调整两个分支"
+    },
+    {
+      "id": "w_d_size_fixed3",
+      "action": "infer",
+      "config": "world_full",
+      "source": "w_d_size",
+      "profile": "combo30",
+      "minutes": 31,
+      "steps": 0,
+      "seed": 3407,
+      "description": "四窗，仅用尺寸证据调整两个分支，固定原生加三倍细节"
+    }
+  ],
+  "final": true
+}

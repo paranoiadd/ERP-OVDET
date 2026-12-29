@@ -1,0 +1,76 @@
+{
+  "jobs": {
+    "dual": {
+      "dual": "ag_dual_bands",
+      "student": "ag_student_bands"
+    },
+    "clip": {
+      "dual": "ag_clip_dual_bands",
+      "student": "ag_student_bands"
+    },
+    "joint": {
+      "dual": "ag_clip_dual",
+      "student": "ag_student"
+    },
+    "focus": {
+      "dual": "ag_dual_focus_bands",
+      "student": "ag_focus_bands"
+    },
+    "full": {
+      "dual": "ag_clip_dual_full_bands",
+      "student": "ag_student_full_bands"
+    },
+    "four": {
+      "dual": "ag_clip_dual_bands",
+      "student": "sc_student_boxes"
+    },
+    "other": {
+      "dual": "ag_dual_bands",
+      "student": "sc_student_boxes"
+    }
+  },
+  "panels": {
+    "main": {
+      "jobs": [
+        "clip",
+        "dual"
+      ],
+      "modes": [
+        "identity",
+        "all",
+        "opposite",
+        "tiny",
+        "swap",
+        "joint",
+        "boxes",
+        "agree"
+      ]
+    },
+    "transfer": {
+      "jobs": [
+        "joint",
+        "focus",
+        "full"
+      ],
+      "modes": [
+        "identity",
+        "tiny",
+        "joint",
+        "boxes",
+        "agree"
+      ]
+    },
+    "four": {
+      "jobs": [
+        "four",
+        "other"
+      ],
+      "modes": [
+        "identity",
+        "joint",
+        "boxes",
+        "agree"
+      ]
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "model": "300a9bb28e1142a7bfebc49fa247692bd24dbfe36a12f1119e9cc03e303e946c",
+  "panels": {
+    "main": {
+      "jobs": [
+        "cpu_p_band_sector",
+        "v_focus_band_joint",
+        "dual_v_focus_band_joint_anchor",
+        "ax_v_focus_band_joint_vote_guard"
+      ],
+      "methods": [
+        "zero",
+        "tiny4",
+        "center4",
+        "expected",
+        "fill4",
+        "value4",
+        "random4",
+        "value_center4",
+        "value8"
+      ]
+    },
+    "transfer": {
+      "jobs": [
+        "y_focus_band_joint",
+        "y_frames_band_joint",
+        "ad_y_focus_band_joint_protected",
+        "ad_y_frames_band_joint_protected",
+        "ax_y_focus_band_joint_vote_sector",
+        "ax_y_frames_band_joint_vote_sector"
+      ],
+      "methods": [
+        "zero",
+        "tiny4",
+        "expected",
+        "value4",
+        "value_center4"
+      ]
+    }
+  },
+  "inputs": {
+    "cpu_p_band_sector": [
+      "v_focus_band_joint"
+    ],
+    "v_focus_band_joint": [
+      "v_focus_band_joint"
+    ],
+    "dual_v_focus_band_joint_anchor": [
+      "v_focus_band_joint",
+      "x_teacher"
+    ],
+    "ax_v_focus_band_joint_vote_guard": [
+      "v_focus_band_joint",
+      "x_teacher"
+    ],
+    "y_focus_band_joint": [
+      "y_focus_band_joint"
+    ],
+    "y_frames_band_joint": [
+      "y_frames_band_joint"
+    ],
+    "ad_y_focus_band_joint_protected": [
+      "ad_y_focus_band_joint_protected"
+    ],
+    "ad_y_frames_band_joint_protected": [
+      "ad_y_frames_band_joint_protected"
+    ],
+    "ax_y_focus_band_joint_vote_sector": [
+      "y_focus_band_joint",
+      "x_teacher"
+    ],
+    "ax_y_frames_band_joint_vote_sector": [
+      "y_frames_band_joint",
+      "x_teacher"
+    ]
+  }
+}

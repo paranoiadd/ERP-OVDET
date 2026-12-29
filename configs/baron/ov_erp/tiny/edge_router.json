@@ -1,0 +1,238 @@
+{
+  "table": "a3575d56956ca2acc693371ef86b77b7c06ab4112cf666b9f3eee241cf685939",
+  "jobs": {
+    "rt_student": {
+      "input": "ad_y_frames_band_joint_protected",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_frames_band_joint_protected"
+      }
+    },
+    "rt_focus": {
+      "input": "ad_y_focus_band_joint_protected",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_focus_band_joint_protected"
+      }
+    },
+    "rt_student_full": {
+      "input": "ad_v_focus_resfull_pair_protected",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_v_focus_resfull_pair_protected"
+      }
+    },
+    "rt_frames_plain": {
+      "input": "y_frames_band_joint",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "y_frames_band_joint"
+      }
+    },
+    "rt_focus_plain": {
+      "input": "y_focus_band_joint",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "y_focus_band_joint"
+      }
+    },
+    "rt_baseline": {
+      "input": "n90",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "n90"
+      }
+    },
+    "rt_teacher": {
+      "input": "x_teacher",
+      "policy": "soft_transfer",
+      "origins": {
+        "teacher": "x_teacher"
+      }
+    },
+    "rt_dual": {
+      "input": "ax_y_frames_band_joint_vote_sector",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "y_frames_band_joint",
+        "teacher": "x_teacher"
+      }
+    },
+    "rt_dual_focus": {
+      "input": "ax_y_focus_band_joint_vote_scaled",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "y_focus_band_joint",
+        "teacher": "x_teacher"
+      }
+    },
+    "rt_dual_full": {
+      "input": "ax_v_focus_resfull_pair_vote_sector",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "v_focus_resfull_pair",
+        "teacher": "x_teacher"
+      }
+    },
+    "rt_clip_student": {
+      "input": "vq_ad_y_frames_band_joint_protected_tangent",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_frames_band_joint_protected"
+      }
+    },
+    "rt_clip_focus": {
+      "input": "vq_ad_y_focus_band_joint_protected_tangent",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_focus_band_joint_protected"
+      }
+    },
+    "rt_clip_dual": {
+      "input": "vq_ax_y_frames_band_joint_vote_sector_tangent",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "y_frames_band_joint",
+        "teacher": "x_teacher"
+      }
+    },
+    "rt_clip_dual_focus": {
+      "input": "vq_ax_y_focus_band_joint_vote_scaled_tangent",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "y_focus_band_joint",
+        "teacher": "x_teacher"
+      }
+    },
+    "rt_clip_dual_full": {
+      "input": "vq_ax_v_focus_resfull_pair_vote_sector_tangent",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "v_focus_resfull_pair",
+        "teacher": "x_teacher"
+      }
+    },
+    "rt_project_student": {
+      "input": "ad_y_frames_band_joint_protected",
+      "policy": "projected_transfer",
+      "origins": {
+        "student": "ad_y_frames_band_joint_protected"
+      }
+    },
+    "rt_role_student": {
+      "input": "ad_y_frames_band_joint_protected",
+      "policy": "soft",
+      "origins": {
+        "student": "ad_y_frames_band_joint_protected"
+      }
+    },
+    "rt_uniform_student": {
+      "input": "ad_y_frames_band_joint_protected",
+      "policy": "transfer",
+      "origins": {
+        "student": "ad_y_frames_band_joint_protected"
+      }
+    },
+    "rt_project_focus": {
+      "input": "ad_y_focus_band_joint_protected",
+      "policy": "projected_transfer",
+      "origins": {
+        "student": "ad_y_focus_band_joint_protected"
+      }
+    },
+    "rt_role_focus": {
+      "input": "ad_y_focus_band_joint_protected",
+      "policy": "soft",
+      "origins": {
+        "student": "ad_y_focus_band_joint_protected"
+      }
+    },
+    "rt_uniform_focus": {
+      "input": "ad_y_focus_band_joint_protected",
+      "policy": "transfer",
+      "origins": {
+        "student": "ad_y_focus_band_joint_protected"
+      }
+    },
+    "rt_project_dual": {
+      "input": "ax_y_frames_band_joint_vote_sector",
+      "policy": "projected_transfer",
+      "origins": {
+        "student": "y_frames_band_joint",
+        "teacher": "x_teacher"
+      }
+    },
+    "rt_role_dual": {
+      "input": "ax_y_frames_band_joint_vote_sector",
+      "policy": "soft",
+      "origins": {
+        "student": "y_frames_band_joint",
+        "teacher": "x_teacher"
+      }
+    },
+    "rt_uniform_dual": {
+      "input": "ax_y_frames_band_joint_vote_sector",
+      "policy": "transfer",
+      "origins": {
+        "student": "y_frames_band_joint",
+        "teacher": "x_teacher"
+      }
+    },
+    "rt_keep": {
+      "input": "ad_y_keep_band_joint_protected",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_keep_band_joint_protected"
+      }
+    },
+    "rt_keep_3408": {
+      "input": "ad_y_keep_band_joint_3408_protected",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_keep_band_joint_3408_protected"
+      }
+    },
+    "rt_keep_3409": {
+      "input": "ad_y_keep_band_joint_3409_protected",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_keep_band_joint_3409_protected"
+      }
+    },
+    "rt_whole": {
+      "input": "ad_y_whole_band_joint_protected",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_whole_band_joint_protected"
+      }
+    },
+    "rt_whole_3408": {
+      "input": "ad_y_whole_band_joint_3408_protected",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_whole_band_joint_3408_protected"
+      }
+    },
+    "rt_whole_3409": {
+      "input": "ad_y_whole_band_joint_3409_protected",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_whole_band_joint_3409_protected"
+      }
+    },
+    "rt_student_3408": {
+      "input": "ad_y_frames_band_joint_3408_protected",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_frames_band_joint_3408_protected"
+      }
+    },
+    "rt_student_3409": {
+      "input": "ad_y_frames_band_joint_3409_protected",
+      "policy": "soft_transfer",
+      "origins": {
+        "student": "ad_y_frames_band_joint_3409_protected"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "sources": "scale_complement.json",
+  "teacher": "d07c754448ee75ca0284f0ec0a26dcc8d14b3663bdbcba1d74f9fcfb87599327",
+  "families": [
+    "student",
+    "rb_tight",
+    "rb_context"
+  ],
+  "seeds": [
+    3407,
+    3408,
+    3409
+  ],
+  "cases": [
+    "mix",
+    "bands",
+    "agree",
+    "anchor",
+    "confident"
+  ],
+  "reference": {
+    "mix": "ax_y_frames_band_joint_vote_sector",
+    "bands": "ag_dual_bands",
+    "agree": "tr_dual_agree",
+    "anchor": "tc_dual_anchor",
+    "confident": "tc_dual_confident"
+  }
+}

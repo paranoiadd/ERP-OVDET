@@ -1,0 +1,56 @@
+{
+  "text": "407f939af32f8fd03f13c4c3ed1618caad9da926d5be162cc48899971e09642c",
+  "inputs": {
+    "v_focus_band_joint": [
+      "v_focus_band_joint"
+    ],
+    "x_teacher": [
+      "x_teacher"
+    ],
+    "cpu_p_band_sector": [
+      "v_focus_band_joint"
+    ],
+    "dual_v_focus_band_joint_anchor": [
+      "v_focus_band_joint",
+      "x_teacher"
+    ],
+    "ax_v_focus_band_joint_vote_guard": [
+      "v_focus_band_joint",
+      "x_teacher"
+    ],
+    "v_focus_resfull_pair": [
+      "v_focus_resfull_pair"
+    ],
+    "y_focus_band_joint": [
+      "y_focus_band_joint"
+    ],
+    "cpu_p_full_sector": [
+      "v_focus_resfull_pair"
+    ],
+    "cpu_p_focus_budget": [
+      "y_focus_band_joint"
+    ],
+    "ax_y_focus_band_joint_vote_sector": [
+      "y_focus_band_joint",
+      "x_teacher"
+    ],
+    "ax_v_focus_resfull_pair_vote_sector": [
+      "v_focus_resfull_pair",
+      "x_teacher"
+    ]
+  },
+  "panels": {
+    "score": [
+      "original",
+      "tangent",
+      "small",
+      "shuffle"
+    ],
+    "geometry": [
+      "flat",
+      "erased",
+      "difference",
+      "local_small"
+    ]
+  }
+}

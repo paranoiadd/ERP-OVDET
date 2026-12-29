@@ -1,0 +1,192 @@
+{
+  "queue": [
+    {
+      "id": "n90",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "native",
+      "minutes": 14,
+      "steps": 0,
+      "seed": 3407,
+      "description": "原生 1333，复查固定权重"
+    },
+    {
+      "id": "s15",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "large",
+      "minutes": 18,
+      "steps": 0,
+      "seed": 3407,
+      "description": "长边上限 2000 的单次整图推理"
+    },
+    {
+      "id": "s20",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "double",
+      "minutes": 23,
+      "steps": 0,
+      "seed": 3407,
+      "description": "长边上限 2666 的单次整图推理"
+    },
+    {
+      "id": "s30",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "triple",
+      "minutes": 35,
+      "steps": 0,
+      "seed": 3407,
+      "description": "3 倍整图，对照同倍率局部窗口"
+    },
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "f_dense_focus",
+      "action": "train",
+      "config": "fresh_dense_focus",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，SoCo 起点 90000 步"
+    },
+    {
+      "id": "f_dense_focus_check",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密伪框与小框引导裁剪，末步原生独立重载"
+    },
+    {
+      "id": "f_dense",
+      "action": "train",
+      "config": "fresh_dense",
+      "profile": "native",
+      "source": "soco",
+      "steps": 90000,
+      "minutes": 660,
+      "seed": 3407,
+      "description": "仅加密训练伪框，SoCo 起点 90000 步"
+    },
+    {
+      "id": "f_dense_check",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "native",
+      "minutes": 16,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅加密训练伪框，末步原生独立重载"
+    },
+    {
+      "id": "base_probe",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "base_probe",
+      "minutes": 8,
+      "steps": 0,
+      "seed": 3407,
+      "description": "原权重在训练集九种分辨率上短跑，核对相邻尺度输入和输出"
+    },
+    {
+      "id": "base_views",
+      "action": "infer",
+      "config": "world_full",
+      "source": "last",
+      "profile": "base_views",
+      "minutes": 55,
+      "steps": 0,
+      "seed": 3407,
+      "description": "原 90k 模型，只在训练集导出 8,591 个学生视图，供 Base 框学习排序"
+    },
+    {
+      "id": "g_s15",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "large",
+      "minutes": 21,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密伪框和引导裁剪，独立 1.5 倍整图，核对分支并回放排序"
+    },
+    {
+      "id": "g_s20",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "double",
+      "minutes": 26,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密伪框和引导裁剪，独立 2 倍整图，核对分支并回放排序"
+    },
+    {
+      "id": "g_s30",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense_focus",
+      "profile": "triple",
+      "minutes": 37,
+      "steps": 0,
+      "seed": 3407,
+      "description": "加密伪框和引导裁剪，独立 3 倍整图，核对分支并回放排序"
+    },
+    {
+      "id": "h_s15",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "large",
+      "minutes": 21,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅加密伪框，独立 1.5 倍整图，核对分支并回放排序"
+    },
+    {
+      "id": "h_s20",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "double",
+      "minutes": 26,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅加密伪框，独立 2 倍整图，核对分支并回放排序"
+    },
+    {
+      "id": "h_s30",
+      "action": "infer",
+      "config": "world_full",
+      "source": "f_dense",
+      "profile": "triple",
+      "minutes": 37,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅加密伪框，独立 3 倍整图，核对分支并回放排序"
+    }
+  ],
+  "final": true
+}

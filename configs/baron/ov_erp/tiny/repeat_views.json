@@ -1,0 +1,313 @@
+{
+  "queue": [
+    {
+      "id": "t_control",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅微调基线，统一重置优化器和学习率"
+    },
+    {
+      "id": "teacher",
+      "action": "infer",
+      "config": "teacher",
+      "source": "world",
+      "profile": "belt3",
+      "minutes": 95,
+      "steps": 0,
+      "seed": 3407,
+      "description": "仅训练集生成四个中段高分辨率视图的补充伪框"
+    },
+    {
+      "id": "t_dense",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "仅增加训练图的小目标教师框"
+    },
+    {
+      "id": "t_dense_recover",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 65,
+      "seed": 3407,
+      "description": "恢复有可靠伪框的图，使用加密训练伪框"
+    },
+    {
+      "id": "t_control_3408",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3408,
+      "description": "微调复验 3408，同预算对照"
+    },
+    {
+      "id": "t_dense_3408",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3408,
+      "description": "微调复验 3408，只加密训练伪框"
+    },
+    {
+      "id": "t_dense_recover_3408",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3408,
+      "description": "微调复验 3408，加密伪框加图像恢复"
+    },
+    {
+      "id": "t_control_3409",
+      "action": "train",
+      "config": "control",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3409,
+      "description": "微调复验 3409，同预算对照"
+    },
+    {
+      "id": "t_dense_3409",
+      "action": "train",
+      "config": "dense",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3409,
+      "description": "微调复验 3409，只加密训练伪框"
+    },
+    {
+      "id": "t_dense_recover_3409",
+      "action": "train",
+      "config": "dense_recover",
+      "profile": "native",
+      "source": "last",
+      "steps": 4000,
+      "minutes": 55,
+      "seed": 3409,
+      "description": "微调复验 3409，加密伪框加图像恢复"
+    },
+    {
+      "id": "i_c_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "combo_multi_vote",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 微调对照，三尺度投票"
+    },
+    {
+      "id": "i_d_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense",
+      "profile": "combo_multi_vote",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 加密伪框，三尺度投票"
+    },
+    {
+      "id": "i_r_vote",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover",
+      "profile": "combo_multi_vote",
+      "minutes": 38,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 加密和恢复图像，三尺度投票"
+    },
+    {
+      "id": "i_c_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 微调对照，场景分配倍率"
+    },
+    {
+      "id": "i_d_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 加密伪框，场景分配倍率"
+    },
+    {
+      "id": "i_r_scene",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3407,
+      "description": "4k 加密和恢复图像，场景分配倍率"
+    },
+    {
+      "id": "i_c_vote_3408",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control_3408",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3408,
+      "description": "原教师微调种子 3408，三尺度投票"
+    },
+    {
+      "id": "i_d_vote_3408",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_3408",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3408,
+      "description": "加密教师微调种子 3408，三尺度投票"
+    },
+    {
+      "id": "i_r_vote_3408",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover_3408",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3408,
+      "description": "加密并恢复训练图种子 3408，三尺度投票"
+    },
+    {
+      "id": "i_c_vote_3409",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control_3409",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3409,
+      "description": "原教师微调种子 3409，三尺度投票"
+    },
+    {
+      "id": "i_d_vote_3409",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_3409",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3409,
+      "description": "加密教师微调种子 3409，三尺度投票"
+    },
+    {
+      "id": "i_r_vote_3409",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover_3409",
+      "profile": "combo_multi_vote",
+      "minutes": 36,
+      "steps": 0,
+      "seed": 3409,
+      "description": "加密并恢复训练图种子 3409，三尺度投票"
+    },
+    {
+      "id": "i_c_scene_3408",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control_3408",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3408,
+      "description": "原教师微调种子 3408，场景选择"
+    },
+    {
+      "id": "i_d_scene_3408",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_3408",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3408,
+      "description": "加密教师微调种子 3408，场景选择"
+    },
+    {
+      "id": "i_r_scene_3408",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover_3408",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3408,
+      "description": "加密并恢复训练图种子 3408，场景选择"
+    },
+    {
+      "id": "i_c_scene_3409",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_control_3409",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3409,
+      "description": "原教师微调种子 3409，场景选择"
+    },
+    {
+      "id": "i_d_scene_3409",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_3409",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3409,
+      "description": "加密教师微调种子 3409，场景选择"
+    },
+    {
+      "id": "i_r_scene_3409",
+      "action": "infer",
+      "config": "world_full",
+      "source": "t_dense_recover_3409",
+      "profile": "combo_scene",
+      "minutes": 30,
+      "steps": 0,
+      "seed": 3409,
+      "description": "加密并恢复训练图种子 3409，场景选择"
+    }
+  ],
+  "final": true
+}

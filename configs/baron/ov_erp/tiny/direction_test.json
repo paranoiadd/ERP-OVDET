@@ -1,0 +1,24 @@
+{
+  "sector": "7081cf2ec529a08fefdb3835d26201ec0a684cf5e74706cc9a8a9a67a1485e54",
+  "series": {
+    "focus": [
+      "y_focus_band_joint"
+    ],
+    "frames": [
+      "y_frames_band_joint",
+      "y_frames_band_joint_3408",
+      "y_frames_band_joint_3409"
+    ]
+  },
+  "priors": [
+    "none",
+    "global",
+    "zero_local",
+    "opposite",
+    "sector"
+  ],
+  "cutoffs": [
+    "fixed",
+    "protected"
+  ]
+}
